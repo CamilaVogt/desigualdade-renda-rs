@@ -5,7 +5,7 @@ Demográfico 2022 do IBGE. Ela mede quanto a renda é desigual no estado, em que
 publica os resultados em um site Quarto com intervalos de confiança e regras de supressão.
 O Brasil e as 27 UFs entram como contexto.
 
-- **Site:** `site/`, com 8 páginas. O endereço público será definido na publicação.
+- **Site:** <https://camilavogt.github.io/desigualdade-renda-rs/> (fonte em `site/`, com 8 páginas).
 - **Método:** [`docs/metodologia.md`](docs/metodologia.md).
 - **Decisões:** [`docs/decisoes.md`](docs/decisoes.md), com cada decisão, as alternativas consideradas e o trecho do dicionário do IBGE.
 - **Relatórios de cada fase:** `docs/fase_1.md` a `docs/fase_7.md`.
@@ -124,8 +124,7 @@ registrada em `docs/decisoes.md`.
 
 ## Publicação
 
-Os comandos para publicar no Quarto Pub ou no GitHub Pages estão em [`docs/publicacao.md`](docs/publicacao.md).
-Eles ainda **não foram executados**.
+O site foi publicado no GitHub Pages em 24/12/2026. Para atualizá-lo, siga [`docs/publicacao.md`](docs/publicacao.md).
 
 ## Licença, autoria e financiamento
 

@@ -1,7 +1,7 @@
-# Publicação: comandos preparados (Fase 7), ainda não executados
+# Publicação: comandos
 
-**Nada aqui foi executado.** Cada passo envia arquivos a um serviço externo e só deve ser rodado com a sua
-confirmação. Os comandos são para o PowerShell, a partir da raiz do projeto.
+**A opção B foi executada em 24/12/2026**, com a confirmação da autora. O site está em <https://camilavogt.github.io/desigualdade-renda-rs/>.
+Cada novo envio também precisa de confirmação. Os comandos são para o PowerShell, a partir da raiz do projeto.
 
 ## 0. Antes de qualquer opção
 
@@ -90,3 +90,13 @@ Set-Location site
 | Site (8 páginas, `site/dados/` com supressão) | sim | sim |
 | Código, pacote, testes, documentação (`docs/`) | não | sim |
 | Microdados, Parquet, `outputs/tabelas/` | não | não (`.gitignore`) |
+
+## Como foi feito e como atualizar
+
+- O repositório foi criado pelo site do GitHub (público, vazio), porque o `gh` não está instalado.
+- O `quarto publish gh-pages` funcionou com o projeto na subpasta `site/`. Antes foi preciso criar o ramo `gh-pages` vazio.
+- Para atualizar: renderize e rode o script 18 (seção 0), faça commit e `git push`, e rode, em `site/`:
+
+```powershell
+& $quarto publish gh-pages --no-render --no-prompt --no-browser
+```

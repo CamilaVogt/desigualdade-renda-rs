@@ -83,14 +83,7 @@ Todos os números abaixo vêm de tabelas geradas por código: `docs/resultados_f
 
 ## 4. Pendências
 
-1. **Publicação no GitHub + GitHub Pages** (escolhida). Os comandos estão prontos em `docs/publicacao.md` e
-   esperam sua confirmação para:
-   - criar o repositório remoto, com o nome do usuário e do repositório e a visibilidade;
-   - fazer o push;
-   - rodar o `quarto publish gh-pages`.
-2. **Teste do `quarto publish gh-pages` com o projeto em `site/`.** Ele só pode ser feito publicando; há uma
-   alternativa por GitHub Action, se for preciso.
-3. **Procedimento de acesso aos microdados controlados.** Não foi verificado; o README remete à página do IBGE.
+1. **Procedimento de acesso aos microdados controlados.** Não foi verificado; o README remete à página do IBGE.
 
 ## 5. Checklist de reprodutibilidade
 
@@ -107,4 +100,4 @@ Todos os números abaixo vêm de tabelas geradas por código: `docs/resultados_f
 - [x] Checagens de regressão: análise nacional × Parquet (diferença zero); script 08 × script 12 (diferença
       zero); SIDRA 10301 arquivada × API (0 diferenças).
 - [x] Os valores de referência externos têm fonte registrada em `dados_auxiliares/` e no `README.md`.
-- [ ] A publicação aguarda sua confirmação.
+- [x] Publicado em 24/12/2026: <https://camilavogt.github.io/desigualdade-renda-rs/>.

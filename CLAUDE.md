@@ -1,8 +1,9 @@
 # CLAUDE.md — Desigualdade de renda no RS (Censo 2022, amostra)
 
 Projeto em fases, cada uma com aprovação explícita do usuário. Status: **Fases 1 a 6 aprovadas (22/12/2026).
-Fase 7 aprovada (22/12/2026); resumo executivo em `docs/resumo_executivo.md`. Publicação escolhida: GitHub + Pages,
-ainda NÃO executada (exige confirmação explícita do usuário para cada envio).**
+Fase 7 aprovada (22/12/2026); resumo executivo em `docs/resumo_executivo.md`.** **Publicado em 24/12/2026** em
+https://github.com/CamilaVogt/desigualdade-renda-rs (site: https://camilavogt.github.io/desigualdade-renda-rs/).
+Novos envios exigem confirmação do usuário.
 
 ## Convenções
 - Todo texto para o leitor em português do Brasil.
@@ -69,5 +70,6 @@ ainda NÃO executada (exige confirmação explícita do usuário para cada envio
   e financiamento FAPERGS. Autoria: Camila de Moura Vogt; financiamento: Edital FAPERGS 10/2024 – ARD/ARC.
 - Publicação (Fase 7): `.gitignore` exclui `*.zip`, `data/`, `Documentacao/`, `outputs/tabelas/`, os Gini nacionais municipal e
   por AP e `docs/metodologia_piloto.md` (D28, aprovada). Os comandos estão em `docs/publicacao.md`. **Não executar sem confirmação.**
+  O git local usa o e-mail noreply do GitHub, para não expor o e-mail pessoal.
   Pacotes em `renv.lock` (gerado com `renv::lockfile_create`, sem ativar o renv no projeto).
 

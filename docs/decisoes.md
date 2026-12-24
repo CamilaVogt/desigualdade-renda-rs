@@ -397,3 +397,8 @@ Status: **proposta** (aguarda aprovação), **aprovada** ou **rejeitada**.
   explícita para criar o repositório remoto e fazer o push e o `quarto publish gh-pages`.
 - Fase 7 **aprovada**; entrega final em `docs/resumo_executivo.md`.
 
+
+## 2026-12-24 · Publicação executada
+- O usuário confirmou: conta CamilaVogt, repositório `desigualdade-renda-rs`, público.
+- Repositório: https://github.com/CamilaVogt/desigualdade-renda-rs. Site: https://camilavogt.github.io/desigualdade-renda-rs/.
+- Os commits usam o e-mail noreply do GitHub, para não expor o e-mail pessoal.
