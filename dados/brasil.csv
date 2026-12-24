@@ -1,0 +1,2 @@
+﻿nome,n_pessoas,n_domicilios,populacao,media,mediana,gini,theil_t,atkinson_05,s80_s20,palma,parcela_10_mais_ricos,parcela_40_mais_pobres,parcela_1_mais_ricos,ep_gini,metodo_ep,ic95_inf_gini,ic95_sup_gini
+Brasil,21430602,7603502,202035153.42815,1638.59521071659,1000,0.541668155445861,0.618060236135005,0.257028657033836,20.6380241334087,4.16490126502143,0.425949867027966,0.102271300067848,0.121971350535877,0.000608957556337283,"linearização própria (ep_gini_linearizado), domicílio e AP, sem fpc, universo D10",0.54047459863544,0.542861712256282

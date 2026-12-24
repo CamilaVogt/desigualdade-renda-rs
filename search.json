@@ -1,0 +1,289 @@
+[
+  {
+    "objectID": "dados.html",
+    "href": "dados.html",
+    "title": "Dados para baixar",
+    "section": "",
+    "text": "Todas as tabelas abaixo são agregadas: não contêm informações de pessoas ou domicílios. Estimativas com amostra pequena foram apagadas e aparecem vazias. Os arquivos são CSV em UTF-8, com ponto como separador decimal.\nPrincipais colunas:\nParcelas de renda estão em proporção (0,378 = 37,8%) e valores monetários, em reais por mês."
+  },
+  {
+    "objectID": "dados.html#licença-autoria-e-financiamento",
+    "href": "dados.html#licença-autoria-e-financiamento",
+    "title": "Dados para baixar",
+    "section": "Licença, autoria e financiamento",
+    "text": "Licença, autoria e financiamento\n\nLicença: o código e os dados derivados (as tabelas desta página) estão sob a licença MIT. Os microdados originais pertencem ao IBGE e não fazem parte deste site.\nAutoria: Camila de Moura Vogt.\nUso de inteligência artificial: o código, as análises e os textos foram elaborados com apoio de um assistente de inteligência artificial (Claude, da Anthropic), sob orientação e revisão da autoria. Todos os números vêm de código reprodutível, e as decisões de método foram aprovadas uma a uma e estão registradas no repositório.\nFinanciamento: Fundação de Amparo à Pesquisa do Estado do Rio Grande do Sul (FAPERGS), Edital FAPERGS 10/2024 – ARD/ARC.\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria."
+  },
+  {
+    "objectID": "metodologia.html",
+    "href": "metodologia.html",
+    "title": "Metodologia",
+    "section": "",
+    "text": "Usamos os microdados da amostra do Censo Demográfico 2022 do IBGE, na versão de acesso controlado. É a única versão que identifica o município e a área de ponderação de cada domicílio.\n\nO que é a amostra: o questionário com perguntas de rendimento foi aplicado a uma parte dos domicílios.\nComo os domicílios foram escolhidos: por sorteio sistemático dentro de cada setor censitário.\nQue parte foi sorteada: a fração varia com o tamanho do município. No RS:\n\n5% em 2 municípios;\n10% em 107;\n20% em 75;\n33% em 231;\n50% em 82.\n\nPesos: cada pessoa da amostra tem um peso (variável P0111) que indica quantas pessoas da população ela representa. O IBGE calibrou esses pesos para reproduzir a população de cada área de ponderação.\n\nNo RS, o arquivo tem 1.396.115 pessoas na amostra, que representam 10.882.965 habitantes."
+  },
+  {
+    "objectID": "metodologia.html#dados",
+    "href": "metodologia.html#dados",
+    "title": "Metodologia",
+    "section": "",
+    "text": "Usamos os microdados da amostra do Censo Demográfico 2022 do IBGE, na versão de acesso controlado. É a única versão que identifica o município e a área de ponderação de cada domicílio.\n\nO que é a amostra: o questionário com perguntas de rendimento foi aplicado a uma parte dos domicílios.\nComo os domicílios foram escolhidos: por sorteio sistemático dentro de cada setor censitário.\nQue parte foi sorteada: a fração varia com o tamanho do município. No RS:\n\n5% em 2 municípios;\n10% em 107;\n20% em 75;\n33% em 231;\n50% em 82.\n\nPesos: cada pessoa da amostra tem um peso (variável P0111) que indica quantas pessoas da população ela representa. O IBGE calibrou esses pesos para reproduzir a população de cada área de ponderação.\n\nNo RS, o arquivo tem 1.396.115 pessoas na amostra, que representam 10.882.965 habitantes."
+  },
+  {
+    "objectID": "metodologia.html#quem-entra-na-análise",
+    "href": "metodologia.html#quem-entra-na-análise",
+    "title": "Metodologia",
+    "section": "Quem entra na análise",
+    "text": "Quem entra na análise\nA análise segue o mesmo critério do IBGE para o Gini oficial:\n\nmoradores de domicílios particulares permanentes;\nexcluídos os pensionistas, os empregados domésticos e os parentes de empregados domésticos, porque não dividem o orçamento da família;\nexcluídas também as pessoas em domicílios coletivos, como asilos e presídios, e em domicílios improvisados.\n\nFicam 1.388.687 pessoas na amostra, que representam 10.814.575 habitantes."
+  },
+  {
+    "objectID": "metodologia.html#a-medida-de-renda",
+    "href": "metodologia.html#a-medida-de-renda",
+    "title": "Metodologia",
+    "section": "A medida de renda",
+    "text": "A medida de renda\nA medida principal é a renda domiciliar per capita (variável D0360 dos microdados): o rendimento mensal de todos os moradores do domicílio, dividido pelo número de moradores. Os valores são nominais, em reais, como declarados ao Censo, cuja data de referência é 31 de julho de 2022. O dicionário de variáveis não especifica o mês a que o rendimento se refere.\nPessoas sem nenhuma renda no domicílio entram com renda zero. Não há rendas negativas.\nComo medida complementar, usamos o rendimento bruto mensal habitual de todos os trabalhos (P1080) dos ocupados com 14 anos ou mais que tinham rendimento de trabalho, o mesmo recorte da tabela 10302 do IBGE."
+  },
+  {
+    "objectID": "metodologia.html#indicadores",
+    "href": "metodologia.html#indicadores",
+    "title": "Metodologia",
+    "section": "Indicadores",
+    "text": "Indicadores\n\n\n\n\n\n\n\nIndicador\nO que mede\n\n\n\n\nGini\nConcentração geral da renda (0 = igualdade, 1 = concentração máxima)\n\n\nTheil-T\nDesigualdade com mais peso no topo; pode ser decomposto entre e dentro de grupos\n\n\nAtkinson (ε = 0,5)\nParcela da renda que a sociedade “trocaria” por igualdade, com aversão moderada à desigualdade\n\n\nS80/S20\nRenda dos 20% mais ricos dividida pela dos 20% mais pobres\n\n\nPalma\nRenda dos 10% mais ricos dividida pela dos 40% mais pobres\n\n\nParcelas\nFatia da renda total que fica com cada grupo (10% mais ricos, 40% mais pobres, 1% mais rico)\n\n\n\nTodos os indicadores usam os pesos da amostra e foram calculados por funções próprias. Essas funções foram testadas contra resultados conhecidos e contra pacotes estatísticos estabelecidos."
+  },
+  {
+    "objectID": "metodologia.html#margens-de-erro",
+    "href": "metodologia.html#margens-de-erro",
+    "title": "Metodologia",
+    "section": "Margens de erro",
+    "text": "Margens de erro\nComo a renda vem de uma amostra, cada número tem uma margem de erro. Mostramos intervalos de confiança de 95%.\nO cálculo leva em conta como a amostra foi feita:\n\ndomicílios sorteados dentro de cada uma das 1.065 áreas de ponderação;\ncorreção pela fração sorteada em cada área.\n\nPara o Gini, usamos o método de linearização. Para os demais indicadores, usamos o bootstrap de Rao-Wu com 500 réplicas e semente 20220731.\nOs arquivos públicos não trazem a identificação dos setores censitários nem réplicas de pesos, então o desenho é uma aproximação. Ele tende a dar margens um pouco maiores que as verdadeiras, o que é conservador."
+  },
+  {
+    "objectID": "metodologia.html#quando-um-número-não-é-mostrado",
+    "href": "metodologia.html#quando-um-número-não-é-mostrado",
+    "title": "Metodologia",
+    "section": "Quando um número não é mostrado",
+    "text": "Quando um número não é mostrado\nPara proteger o sigilo e evitar números pouco confiáveis:\n\nSuprimimos qualquer estimativa feita com menos de 50 pessoas ou 20 domicílios na amostra.\nÍndices de 0 a 1, como o Gini:\n\nsão suprimidos com menos de 100 pessoas, ou quando a margem de erro passa de 0,08;\naparecem como “use com cautela” quando a margem fica entre 0,05 e 0,08.\n\nMédias e razões:\n\nsão suprimidas quando o coeficiente de variação passa de 30%;\naparecem como “use com cautela” entre 15% e 30%.\n\n\nComparações entre lugares ou grupos levam em conta as margens de erro: dizemos que dois valores diferem só quando os intervalos de confiança não se sobrepõem."
+  },
+  {
+    "objectID": "metodologia.html#territórios",
+    "href": "metodologia.html#territórios",
+    "title": "Metodologia",
+    "section": "Territórios",
+    "text": "Territórios\n\nMunicípios: os 497 municípios do RS, com a malha municipal do IBGE de 2022 (pacote geobr).\nRegiões geográficas imediatas e intermediárias: divisão regional do IBGE.\nCOREDEs: Conselhos Regionais de Desenvolvimento, atribuídos aos municípios por posição no mapa da IEDE-RS/SEPLAG.\nRegião Metropolitana de Porto Alegre: composição da base do geobr de 2018."
+  },
+  {
+    "objectID": "metodologia.html#reprodutibilidade",
+    "href": "metodologia.html#reprodutibilidade",
+    "title": "Metodologia",
+    "section": "Reprodutibilidade",
+    "text": "Reprodutibilidade\nTodo o processamento é feito em R por scripts numerados. Este site só lê tabelas agregadas; nenhum dado individual é publicado.\nTodos os números do texto são gerados por código a partir dessas tabelas. O registro completo das decisões, com as alternativas consideradas, está no arquivo docs/decisoes.md do projeto."
+  },
+  {
+    "objectID": "grupos.html",
+    "href": "grupos.html",
+    "title": "Grupos: entre quem a renda é desigual",
+    "section": "",
+    "text": "A renda considerada aqui é a do domicílio onde a pessoa mora, dividida pelo número de moradores. Comparar grupos, então, é comparar as condições de vida dos domicílios de cada grupo, e não o salário de cada pessoa. O rendimento do trabalho, medido por pessoa, aparece no fim desta página."
+  },
+  {
+    "objectID": "grupos.html#a-escolaridade-é-a-linha-que-mais-divide-as-rendas-22-da-desigualdade",
+    "href": "grupos.html#a-escolaridade-é-a-linha-que-mais-divide-as-rendas-22-da-desigualdade",
+    "title": "Grupos: entre quem a renda é desigual",
+    "section": "A escolaridade é a linha que mais divide as rendas: 22% da desigualdade",
+    "text": "A escolaridade é a linha que mais divide as rendas: 22% da desigualdade\nEntre os adultos de 25 anos ou mais, quem tem curso superior completo vive em domicílios com renda média de R$ 4.498 por pessoa. Isso é 3,0 vezes a de quem não completou o ensino fundamental (R$ 1.491).\nPara medir quanto da desigualdade total vem das diferenças entre grupos, decompomos o índice de Theil.\n\nEscolaridade: se cada nível de escolaridade tivesse a mesma renda média, a desigualdade cairia 22,2%. O Theil-L, calculado sem as rendas zero, dá resultado parecido: 23,9%.\nOutras divisões, bem menores:\n\nidade: 4,1%;\ncor ou raça: 3,3%;\nsituação urbana ou rural: 0,6%;\nsexo do responsável pelo domicílio: 1,5%;\nsexo da própria pessoa: 0,03%.\n\n\n\n\n\n\n\n\n\n\nFigura 1: Parcela da desigualdade (Theil-T) explicada pelas diferenças entre grupos."
+  },
+  {
+    "objectID": "grupos.html#pessoas-brancas-têm-renda-domiciliar-158-vez-a-de-pessoas-pretas-e-pardas",
+    "href": "grupos.html#pessoas-brancas-têm-renda-domiciliar-158-vez-a-de-pessoas-pretas-e-pardas",
+    "title": "Grupos: entre quem a renda é desigual",
+    "section": "Pessoas brancas têm renda domiciliar 1,58 vez a de pessoas pretas e pardas",
+    "text": "Pessoas brancas têm renda domiciliar 1,58 vez a de pessoas pretas e pardas\nA renda média por pessoa é de R$ 2.222 entre pessoas brancas e de R$ 1.405 entre pretas e pardas.\nA população indígena tem a menor renda média, R$ 866. Ela também tem desigualdade interna maior que a média: Gini de 0,510.\nA desigualdade dentro do grupo de pretos e pardos (0,437) é menor que entre os brancos (0,484).\n\n\n\n\n\n\n\n\nFigura 2: Renda domiciliar per capita média por grupo, com intervalo de confiança de 95%.\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigura 3: Gini dentro de cada grupo; a linha tracejada é o Gini do RS."
+  },
+  {
+    "objectID": "grupos.html#idade-e-local-de-moradia",
+    "href": "grupos.html#idade-e-local-de-moradia",
+    "title": "Grupos: entre quem a renda é desigual",
+    "section": "Idade e local de moradia",
+    "text": "Idade e local de moradia\n\nIdade: crianças e adolescentes de 0 a 14 anos vivem nos domicílios de menor renda por pessoa (R$ 1.395). O grupo de 60 anos ou mais tem a maior (R$ 2.520).\nLocal de moradia: no meio rural, a renda média é R$ 1.646, contra R$ 2.101 no urbano. A diferença entre os dois responde por só 0,6% da desigualdade.\n\n\n\n\n\n\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria. Escolaridade: só pessoas de 25 anos ou mais, pela própria escolaridade."
+  },
+  {
+    "objectID": "grupos.html#quem-vive-em-domicílio-com-responsável-mulher-tem-renda-21-menor",
+    "href": "grupos.html#quem-vive-em-domicílio-com-responsável-mulher-tem-renda-21-menor",
+    "title": "Grupos: entre quem a renda é desigual",
+    "section": "Quem vive em domicílio com responsável mulher tem renda 21% menor",
+    "text": "Quem vive em domicílio com responsável mulher tem renda 21% menor\nHá duas formas de comparar homens e mulheres com a renda domiciliar per capita, e elas contam histórias diferentes.\nPelo sexo da própria pessoa, homens e mulheres praticamente não diferem:\n\na média é de R$ 2.078 para os homens e R$ 2.014 para as mulheres;\na diferença entre os sexos explica só 0,03% da desigualdade.\n\nComo a renda é a do domicílio, todos os moradores de uma casa têm a mesma renda per capita. Por isso, a comparação pelo sexo de cada pessoa quase não capta diferenças.\nPelo sexo da pessoa responsável pelo domicílio, a diferença aparece. O responsável é o morador indicado como tal no Censo.\n\nQuem mora em domicílio com responsável mulher: 48% da população.\nRenda média por pessoa:\n\ncom responsável mulher: R$ 1.796;\ncom responsável homem: R$ 2.272, ou seja, 1,27 vez a renda dos domicílios com responsável mulher.\n\nDesigualdade dentro de cada grupo: praticamente a mesma. O Gini é 0,481 com responsável mulher e 0,481 com responsável homem.\nPeso na desigualdade total: a diferença entre os dois tipos de domicílio explica 1,5% da desigualdade.\n\nEssa comparação descreve tipos de domicílio, e não quanto cada mulher ganha. Para isso, veja o rendimento do trabalho a seguir.\nA comparação por município está na página Território.\nO rendimento de todos os trabalhos mostra outro quadro.\n\nQuem entra: ocupados de 14 anos ou mais que tiveram rendimento.\nDesigualdade: o Gini do rendimento do trabalho é 0,461 [0,458; 0,463].\nMulheres: recebem em média R$ 2.643, ou 77% do que recebem os homens (R$ 3.445).\nPretos e pardos: recebem 67% do que recebem os brancos.\n\n\n\n\n\n\n\n\n\nFigura 4: Rendimento médio de todos os trabalhos (ocupados com 14 anos ou mais), por grupo.\n\n\n\n\n\n\n\n\n\n\n\nO resultado muda pouco com outras definições:\n\nsó de 16 a 64 anos: Gini 0,454;\nincluindo os trabalhadores não remunerados com renda zero: 0,466.\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria. Rendimento bruto mensal habitual de todos os trabalhos."
+  },
+  {
+    "objectID": "panorama.html",
+    "href": "panorama.html",
+    "title": "Panorama: como a renda se distribui no RS",
+    "section": "",
+    "text": "Ordenando a população gaúcha da menor para a maior renda domiciliar per capita e dividindo-a em dez grupos do mesmo tamanho (décimos), o décimo mais rico fica com 37,8% de toda a renda. O décimo mais pobre fica com 1,1%.\nA pessoa típica vive com R$ 1.333 por mês, valor que divide a população ao meio. A média, R$ 2.044, é bem maior, porque as rendas muito altas a puxam para cima.\n\n\n\n\n\n\n\n\nFigura 1: Parcela da renda total recebida por cada décimo da população."
+  },
+  {
+    "objectID": "panorama.html#os-10-mais-ricos-recebem-33-vezes-o-que-recebem-os-10-mais-pobres",
+    "href": "panorama.html#os-10-mais-ricos-recebem-33-vezes-o-que-recebem-os-10-mais-pobres",
+    "title": "Panorama: como a renda se distribui no RS",
+    "section": "",
+    "text": "Ordenando a população gaúcha da menor para a maior renda domiciliar per capita e dividindo-a em dez grupos do mesmo tamanho (décimos), o décimo mais rico fica com 37,8% de toda a renda. O décimo mais pobre fica com 1,1%.\nA pessoa típica vive com R$ 1.333 por mês, valor que divide a população ao meio. A média, R$ 2.044, é bem maior, porque as rendas muito altas a puxam para cima.\n\n\n\n\n\n\n\n\nFigura 1: Parcela da renda total recebida por cada décimo da população."
+  },
+  {
+    "objectID": "panorama.html#todas-as-medidas-apontam-a-mesma-direção",
+    "href": "panorama.html#todas-as-medidas-apontam-a-mesma-direção",
+    "title": "Panorama: como a renda se distribui no RS",
+    "section": "Todas as medidas apontam a mesma direção",
+    "text": "Todas as medidas apontam a mesma direção\nCada índice olha para a desigualdade de um ângulo diferente.\n\nO Gini é sensível ao meio da distribuição.\nO Theil e o Atkinson dão mais peso aos extremos.\nAs razões comparam diretamente grupos de ricos e de pobres:\n\nS80/S20: a renda dos 20% mais ricos dividida pela dos 20% mais pobres;\nPalma: a renda dos 10% mais ricos dividida pela dos 40% mais pobres.\n\n\n\n\n\n\n\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria. IC 95%: intervalo de confiança de 95%, que leva em conta que o Censo mede a renda por amostra.\n\nO Theil-T e o Atkinson com ε = 0,5 aceitam rendas iguais a zero.\nOutras duas medidas, o Theil-L e o Atkinson com ε = 1, só podem ser calculadas sem as pessoas de renda zero:\n\nTheil-L: 0,395;\nAtkinson com ε = 1: 0,326."
+  },
+  {
+    "objectID": "panorama.html#entre-os-estados-o-rs-está-no-grupo-menos-desigual",
+    "href": "panorama.html#entre-os-estados-o-rs-está-no-grupo-menos-desigual",
+    "title": "Panorama: como a renda se distribui no RS",
+    "section": "Entre os estados, o RS está no grupo menos desigual",
+    "text": "Entre os estados, o RS está no grupo menos desigual\nCom a mesma definição usada aqui, o RS tem o 25º maior Gini entre as 27 unidades da federação, ou seja, um dos menores.\n\nO Gini do Brasil é 0,542.\nSó Santa Catarina tem Gini estatisticamente menor que o do RS.\nCom MT, RO, PR, as margens de erro se sobrepõem, e a diferença pode ser só efeito da amostra.\n\n\n\n\n\n\n\n\n\nFigura 2: Gini por unidade da federação, com intervalo de confiança de 95%.\n\n\n\n\n\n\n\n\n\n\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria. Moradores de domicílios particulares permanentes, exceto pensionistas, empregados domésticos e seus parentes."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Desigualdade de renda no Rio Grande do Sul",
+    "section": "",
+    "text": "0,484Índice de Gini do RS em 2022 (Brasil: 0,542)\n\n\n37,8%da renda fica com os 10% mais ricos\n\n\n12,9%da renda fica com os 40% mais pobres\n\n\nR$ 1.333renda mensal por pessoa que divide a população ao meio (a média é R$ 2.044)"
+  },
+  {
+    "objectID": "index.html#o-rs-é-um-dos-estados-menos-desiguais-do-país-mas-a-renda-continua-muito-concentrada",
+    "href": "index.html#o-rs-é-um-dos-estados-menos-desiguais-do-país-mas-a-renda-continua-muito-concentrada",
+    "title": "Desigualdade de renda no Rio Grande do Sul",
+    "section": "O RS é um dos estados menos desiguais do país, mas a renda continua muito concentrada",
+    "text": "O RS é um dos estados menos desiguais do país, mas a renda continua muito concentrada\nO Gini do Rio Grande do Sul é 0,484. Com 95% de confiança, ele está entre 0,482 e 0,487. Isso é menos que no Brasil como um todo (0,542). Entre as 27 unidades da federação, só Santa Catarina tem desigualdade estatisticamente menor.\nMesmo assim, os 10% mais ricos ficam com 37,8% de toda a renda, 2,9 vezes o que recebem juntos os 40% mais pobres (12,9%).\n\n\n\n\n\n\n\n\nFigura 1: Curva de Lorenz: quanto mais a curva se afasta da diagonal, maior a desigualdade."
+  },
+  {
+    "objectID": "index.html#cinco-resultados-sólidos",
+    "href": "index.html#cinco-resultados-sólidos",
+    "title": "Desigualdade de renda no Rio Grande do Sul",
+    "section": "Cinco resultados sólidos",
+    "text": "Cinco resultados sólidos\nEstes resultados se mantêm quando mudamos as escolhas de método (veja Robustez e validação).\n\nO nível de desigualdade do RS é estável. Testamos 8 versões da análise, com e sem rendas zero, sem os mais ricos e com outras definições de morador. O Gini variou só 0,012 entre elas.\nO RS está entre os estados menos desiguais. O Gini é 0,057 menor que o do Brasil, e só Santa Catarina fica claramente abaixo.\nA escolaridade é o que mais separa as rendas. As diferenças entre níveis de escolaridade respondem por 22% da desigualdade. As diferenças entre os 497 municípios respondem por 7%, e as entre grupos de cor ou raça, por 3%. (Grupos)\nHá uma distância racial clara. A renda média de pessoas brancas é 1,58 vez a de pessoas pretas e pardas.\nA maioria dos municípios é menos desigual que o estado. 361 dos 497 municípios têm Gini estatisticamente abaixo do estadual, e só 16 ficam acima. A maior parte da desigualdade gaúcha está dentro dos municípios, e não entre eles. Porto Alegre tem o maior Gini do estado: 0,566. (Território)\n\n\n\n\n\n\n\nDicaHomens e mulheres: a medida importa\n\n\n\nNa renda domiciliar per capita, homens e mulheres quase não diferem: a média dos homens é 1,03 vez a das mulheres, porque quem mora junto tem a mesma renda per capita.\nMas quem mora em domicílio cuja responsável é mulher tem renda média 21% menor que quem mora em domicílio com responsável homem.\nNo rendimento do trabalho, porém, as mulheres ocupadas recebem em média 77% do que recebem os homens."
+  },
+  {
+    "objectID": "index.html#três-resultados-que-pedem-cautela",
+    "href": "index.html#três-resultados-que-pedem-cautela",
+    "title": "Desigualdade de renda no Rio Grande do Sul",
+    "section": "Três resultados que pedem cautela",
+    "text": "Três resultados que pedem cautela\n\nO ranking dos municípios mais desiguais não é estável.\n\nFora Porto Alegre, os municípios do topo são pequenos e têm margens de erro largas.\nSem os 0,1% de maiores rendas, só 6 dos 10 primeiros continuam na lista.\nSem as rendas zero, o Gini de um município chega a mudar 0,12.\nPor isso, mostramos faixas e intervalos, e não um ranking.\n\nRecortes muito pequenos são incertos.\n\nNas 1.065 áreas de ponderação (subdivisões dos municípios), 76 estimativas pedem cautela e 6 foram suprimidas.\nNa população preta ou parda de cada município, 101 estimativas foram suprimidas.\n\nMedidas baseadas nos extremos são sensíveis. A razão entre a renda dos 20% mais ricos e a dos 20% mais pobres (S80/S20) cai de 13,6 para 11,7 quando se excluem as pessoas sem renda.\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria. Universo: moradores de domicílios particulares permanentes, exceto pensionistas, empregados domésticos e seus parentes (o mesmo critério do IBGE)."
+  },
+  {
+    "objectID": "territorio.html",
+    "href": "territorio.html",
+    "title": "Território: onde a desigualdade é maior",
+    "section": "",
+    "text": "Pode parecer contraditório, mas é comum: dentro de cada município as rendas tendem a ser mais parecidas do que no estado inteiro, que soma lugares ricos e pobres.\n\nAbaixo do estado: 361 municípios têm Gini estatisticamente menor que o estadual (0,484).\nAcima do estado: 16 municípios, entre eles Porto Alegre (0,566, o maior).\nSem diferença clara: 120 municípios, cuja margem de erro inclui o valor estadual.\n\nOs dez municípios com menor Gini, de 0,284 a 0,310, estão em poucos COREDEs: Vale do Caí (4), Paranhana Encosta da Serra (3), Vale do Taquari (1), Vale do Rio dos Sinos (1), Litoral (1).\n\n\n\n\nMapa interativo: passe o mouse ou toque no município para ver os valores. Use o seletor para trocar a camada.\n\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria. “Comparação com o estado” usa o intervalo de confiança de 95% do município. Municípios marcados “use com cautela” têm margem de erro entre 0,05 e 0,08."
+  },
+  {
+    "objectID": "territorio.html#dos-497-municípios-são-menos-desiguais-que-o-estado-como-um-todo",
+    "href": "territorio.html#dos-497-municípios-são-menos-desiguais-que-o-estado-como-um-todo",
+    "title": "Território: onde a desigualdade é maior",
+    "section": "",
+    "text": "Pode parecer contraditório, mas é comum: dentro de cada município as rendas tendem a ser mais parecidas do que no estado inteiro, que soma lugares ricos e pobres.\n\nAbaixo do estado: 361 municípios têm Gini estatisticamente menor que o estadual (0,484).\nAcima do estado: 16 municípios, entre eles Porto Alegre (0,566, o maior).\nSem diferença clara: 120 municípios, cuja margem de erro inclui o valor estadual.\n\nOs dez municípios com menor Gini, de 0,284 a 0,310, estão em poucos COREDEs: Vale do Caí (4), Paranhana Encosta da Serra (3), Vale do Taquari (1), Vale do Rio dos Sinos (1), Litoral (1).\n\n\n\n\nMapa interativo: passe o mouse ou toque no município para ver os valores. Use o seletor para trocar a camada.\n\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria. “Comparação com o estado” usa o intervalo de confiança de 95% do município. Municípios marcados “use com cautela” têm margem de erro entre 0,05 e 0,08."
+  },
+  {
+    "objectID": "territorio.html#a-região-metropolitana-de-porto-alegre-é-mais-desigual-que-o-interior",
+    "href": "territorio.html#a-região-metropolitana-de-porto-alegre-é-mais-desigual-que-o-interior",
+    "title": "Território: onde a desigualdade é maior",
+    "section": "A Região Metropolitana de Porto Alegre é mais desigual que o interior",
+    "text": "A Região Metropolitana de Porto Alegre é mais desigual que o interior\nO Gini da RM de Porto Alegre é 0,520 [0,514; 0,525], contra 0,459 no restante do estado.\nEntre as 8 regiões geográficas intermediárias do IBGE, o Gini vai de 0,425 (Santa Cruz do Sul - Lajeado) a 0,512 (Porto Alegre).\nEntre os 28 COREDEs, o Gini vai de 0,377 (Paranhana Encosta da Serra) a 0,552 (Metropolitano Delta do Jacuí).\n\n\n\n\n\n\n\n\nFigura 1: Gini por COREDE, com intervalo de confiança de 95%.\n\n\n\n\n\n\n\n\n\n\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria. Regiões geográficas imediatas e intermediárias: IBGE. COREDEs: ligação espacial com a malha da IEDE-RS/SEPLAG. RM de Porto Alegre: geobr, base de 2018."
+  },
+  {
+    "objectID": "territorio.html#as-diferenças-entre-municípios-respondem-por-7-da-desigualdade-do-estado",
+    "href": "territorio.html#as-diferenças-entre-municípios-respondem-por-7-da-desigualdade-do-estado",
+    "title": "Território: onde a desigualdade é maior",
+    "section": "As diferenças entre municípios respondem por 7% da desigualdade do estado",
+    "text": "As diferenças entre municípios respondem por 7% da desigualdade do estado\nSe todos os municípios tivessem a mesma renda média, a desigualdade do RS (medida pelo Theil-T) cairia 7%. O restante, 93%, vem de diferenças dentro de cada município. Nos COREDEs, a parcela entre regiões é 2,7%."
+  },
+  {
+    "objectID": "territorio.html#tabela-de-todos-os-municípios",
+    "href": "territorio.html#tabela-de-todos-os-municípios",
+    "title": "Território: onde a desigualdade é maior",
+    "section": "Tabela de todos os municípios",
+    "text": "Tabela de todos os municípios\n\n\n\n\n\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria. “—” indica estimativa suprimida por amostra pequena. Não ordene os municípios como um ranking: veja a robustez."
+  },
+  {
+    "objectID": "territorio.html#onde-há-mais-pessoas-sem-renda-a-desigualdade-é-maior-a-renda-média-do-município-não-diz-muito",
+    "href": "territorio.html#onde-há-mais-pessoas-sem-renda-a-desigualdade-é-maior-a-renda-média-do-município-não-diz-muito",
+    "title": "Território: onde a desigualdade é maior",
+    "section": "Onde há mais pessoas sem renda, a desigualdade é maior; a renda média do município não diz muito",
+    "text": "Onde há mais pessoas sem renda, a desigualdade é maior; a renda média do município não diz muito\nComparamos o Gini dos 497 municípios com características da própria população. A correlação de Spearman vai de −1 a 1, e 0 significa ausência de relação.\n\nPessoas em domicílios com renda zero: 0,39. É a associação mais forte.\nPessoas pretas ou pardas: 0,33.\nOcupados com rendimento: -0,33, uma relação negativa.\nRenda média: 0,04. Municípios mais ricos não são, em geral, nem mais nem menos desiguais.\n\nSão associações entre lugares, não relações de causa e efeito, e não valem para as pessoas individualmente.\n\n\n\n\n\n\n\n\nFigura 2: Gini municipal e características dos municípios (cada ponto é um município).\n\n\n\n\n\n\n\n\n\n\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria. Correlações sem ponderação entre municípios; todas as características vêm dos mesmos microdados."
+  },
+  {
+    "objectID": "territorio.html#dentro-dos-municípios-cor-ou-raça-sexo-do-responsável-e-áreas-de-ponderação",
+    "href": "territorio.html#dentro-dos-municípios-cor-ou-raça-sexo-do-responsável-e-áreas-de-ponderação",
+    "title": "Território: onde a desigualdade é maior",
+    "section": "Dentro dos municípios: cor ou raça, sexo do responsável e áreas de ponderação",
+    "text": "Dentro dos municípios: cor ou raça, sexo do responsável e áreas de ponderação\nEssas estimativas usam amostras menores e, por isso, muitas aparecem como “use com cautela” ou suprimidas.\n\nCor ou raça: na população preta ou parda, 101 municípios têm o Gini suprimido.\nSexo do responsável pelo domicílio:\n\nnos domicílios com responsável mulher, 24 municípios têm o Gini suprimido;\nentre os 497 municípios com as duas médias publicáveis, a renda média é maior nos domicílios com responsável homem em 443.\n\nÁreas de ponderação: são as menores áreas geográficas dos microdados, subdivisões dos municípios maiores. Das 1.065, 6 foram suprimidas e 76 pedem cautela.\n\n\nCor ou raça por municípioSexo do responsável por municípioÁreas de ponderação\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria. Para proteger o sigilo, não publicamos a população de cada grupo de cor ou raça, nem de cada sexo do responsável, por município."
+  },
+  {
+    "objectID": "robustez.html",
+    "href": "robustez.html",
+    "title": "Robustez e validação: o quanto confiar nos números",
+    "section": "",
+    "text": "Toda análise de renda exige escolhas. Refizemos as contas de 7 maneiras alternativas:\n\nR1: excluindo as pessoas sem renda.\nR2 e R3: calculando a renda per capita de outras formas.\nR4: retirando ou limitando os 0,1% de maiores rendas.\nR5: incluindo domicílios improvisados.\nR6: excluindo domicílios em que o IBGE estimou (imputou) a renda.\n\nO Gini do RS variou entre 0,473 e 0,484.\nAs maiores mudanças vêm de excluir quem não tem renda, que baixa o Gini para 0,473, e de retirar o topo, que o baixa para 0,474. Mesmo assim, as conclusões gerais não mudam.\n\n\n\n\n\n\n\n\nFigura 1: Gini do RS em cada versão da análise, com intervalo de confiança de 95%.\n\n\n\n\n\n\n\n\n\n\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria."
+  },
+  {
+    "objectID": "robustez.html#o-gini-do-estado-muda-no-máximo-0012-com-outras-escolhas-de-método",
+    "href": "robustez.html#o-gini-do-estado-muda-no-máximo-0012-com-outras-escolhas-de-método",
+    "title": "Robustez e validação: o quanto confiar nos números",
+    "section": "",
+    "text": "Toda análise de renda exige escolhas. Refizemos as contas de 7 maneiras alternativas:\n\nR1: excluindo as pessoas sem renda.\nR2 e R3: calculando a renda per capita de outras formas.\nR4: retirando ou limitando os 0,1% de maiores rendas.\nR5: incluindo domicílios improvisados.\nR6: excluindo domicílios em que o IBGE estimou (imputou) a renda.\n\nO Gini do RS variou entre 0,473 e 0,484.\nAs maiores mudanças vêm de excluir quem não tem renda, que baixa o Gini para 0,473, e de retirar o topo, que o baixa para 0,474. Mesmo assim, as conclusões gerais não mudam.\n\n\n\n\n\n\n\n\nFigura 1: Gini do RS em cada versão da análise, com intervalo de confiança de 95%.\n\n\n\n\n\n\n\n\n\n\n\n\nFonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria."
+  },
+  {
+    "objectID": "robustez.html#medidas-que-dependem-dos-extremos-são-mais-frágeis",
+    "href": "robustez.html#medidas-que-dependem-dos-extremos-são-mais-frágeis",
+    "title": "Robustez e validação: o quanto confiar nos números",
+    "section": "Medidas que dependem dos extremos são mais frágeis",
+    "text": "Medidas que dependem dos extremos são mais frágeis\n\nS80/S20: passa de 13,6 para 11,7 quando se excluem as pessoas sem renda, porque todas as rendas zero ficam entre os 20% mais pobres.\nParcela do 1% mais rico: cai de 9,7% para 8,3% sem os 0,1% de maiores rendas.\n\nUse essas duas medidas com cuidado."
+  },
+  {
+    "objectID": "robustez.html#nos-municípios-o-ranking-é-instável-a-visão-geral-não",
+    "href": "robustez.html#nos-municípios-o-ranking-é-instável-a-visão-geral-não",
+    "title": "Robustez e validação: o quanto confiar nos números",
+    "section": "Nos municípios, o ranking é instável; a visão geral, não",
+    "text": "Nos municípios, o ranking é instável; a visão geral, não\nO Gini de cada município muda pouco na maior parte das versões. A exceção é excluir as pessoas sem renda:\n\no Gini muda, em média, 0,011, e até 0,115 em um município;\n39 municípios mudam mais que a própria margem de erro.\n\nA lista dos 10 municípios mais desiguais também muda:\n\nsem os 0,1% de maiores rendas, só 6 dos 10 continuam;\nsem os domicílios com renda imputada, 7 dos 10.\n\nJá a correlação entre as versões continua alta: Spearman mínimo de 0,96. Assim, a visão geral do mapa se mantém."
+  },
+  {
+    "objectID": "robustez.html#os-números-conferem-com-os-publicados-pelo-ibge",
+    "href": "robustez.html#os-números-conferem-com-os-publicados-pelo-ibge",
+    "title": "Robustez e validação: o quanto confiar nos números",
+    "section": "Os números conferem com os publicados pelo IBGE",
+    "text": "Os números conferem com os publicados pelo IBGE\n\nPopulação. Somando os pesos da amostra, a população do RS é 10.882.965, igual à publicada pelo IBGE (tabela SIDRA 4709, 10.882.965). Nos municípios também: 497 de 497 têm diferença zero.\nGini do Brasil e das UFs. O IBGE publica o Gini com três casas decimais (tabela SIDRA 10301), no mesmo universo usado aqui.\n\nO valor publicado está dentro do nosso intervalo de confiança em 28 das 28 unidades.\nArredondado, o nosso valor é idêntico ao publicado em 17 delas, incluindo o RS (0,4844 contra 0,484).\nNas demais, a diferença chega a 0,0018, para mais ou para menos.\n\nGini do trabalho (RS). O IBGE publica 0,460 (tabela SIDRA 10302). O nosso é 0,4608 [0,4584; 0,4631], então o valor publicado cai dentro do intervalo.\n\n\n\n\n\n\n\n\nFontes: IBGE, SIDRA, tabelas 4709, 10301 e 10302 (Censo Demográfico 2022); cálculo próprio com os microdados da amostra.\n\nO IBGE não publica o Gini por município para o Censo 2022. Por isso, os resultados municipais não têm como ser validados externamente."
+  },
+  {
+    "objectID": "limitacoes.html",
+    "href": "limitacoes.html",
+    "title": "Limitações",
+    "section": "",
+    "text": "Os resultados deste site são sólidos no nível do estado e das grandes regiões. Ficam mais frágeis à medida que o recorte diminui. Estas são as principais limitações."
+  },
+  {
+    "objectID": "limitacoes.html#sobre-os-dados",
+    "href": "limitacoes.html#sobre-os-dados",
+    "title": "Limitações",
+    "section": "Sobre os dados",
+    "text": "Sobre os dados\n\nRendimento declarado.\n\nO Censo registra o rendimento que as pessoas informam.\nPesquisas domiciliares tendem a captar mal as rendas muito altas e as rendas não monetárias, como a produção para o próprio consumo.\nPor isso, a desigualdade real pode ser diferente da medida aqui; em particular, a concentração no topo provavelmente está subestimada.\n\nRenda estimada pelo IBGE.\n\nEm parte dos domicílios, o IBGE completou a renda que faltava usando informações de domicílios parecidos (imputação).\nIsso afeta 5,1% da população analisada.\nExcluir esses domicílios muda pouco o Gini do estado, mas muda mais o de alguns municípios (Robustez).\n\nPessoas sem renda.\n\n2,2% da população vive em domicílios sem nenhuma renda declarada.\nElas entram com renda zero, o que aumenta os índices, em especial a razão S80/S20.\nNão sabemos quantos desses zeros são reais e quantos são falta de resposta.\n\nRenda per capita simples.\n\nDividimos a renda pelo número de moradores, sem considerar que crianças consomem menos ou que há economias de escala em domicílios maiores.\nOutras escalas dariam números um pouco diferentes.\n\nValores nominais. Não corrigimos as diferenças de custo de vida entre municípios. O mesmo valor em reais pode comprar mais em um lugar que em outro.\nUm único momento. O site retrata 2022 e não compara com censos anteriores."
+  },
+  {
+    "objectID": "limitacoes.html#sobre-a-precisão",
+    "href": "limitacoes.html#sobre-a-precisão",
+    "title": "Limitações",
+    "section": "Sobre a precisão",
+    "text": "Sobre a precisão\n\nMargens de erro aproximadas.\n\nOs microdados não trazem o setor censitário nem réplicas de pesos, então o desenho da amostra foi aproximado.\nAs margens apresentadas tendem a ser um pouco maiores que as verdadeiras.\n\nRecortes pequenos. Para proteger o sigilo e evitar números enganosos:\n\n6 das 1.065 áreas de ponderação e 102 estimativas de cor ou raça por município foram suprimidas;\nmuitas outras estão marcadas como “use com cautela”;\n23 municípios têm o Gini marcado como “use com cautela”.\n\nRankings. A ordem exata dos municípios mais (ou menos) desiguais muda com pequenas escolhas de método. Prefira as faixas e as comparações com o estado."
+  },
+  {
+    "objectID": "limitacoes.html#sobre-a-comparação-com-o-ibge",
+    "href": "limitacoes.html#sobre-a-comparação-com-o-ibge",
+    "title": "Limitações",
+    "section": "Sobre a comparação com o IBGE",
+    "text": "Sobre a comparação com o IBGE\n\nGini publicado.\n\nEm 11 das 28 unidades (Brasil e UFs), o nosso Gini, arredondado, difere do publicado pelo IBGE em até 0,0018.\nAs diferenças estão sempre dentro da margem de erro, mas a causa não foi identificada.\nO RS confere.\n\nMunicípios sem referência externa. O IBGE não publica o Gini municipal do Censo 2022, então os resultados por município não puderam ser conferidos."
+  },
+  {
+    "objectID": "limitacoes.html#sobre-a-interpretação",
+    "href": "limitacoes.html#sobre-a-interpretação",
+    "title": "Limitações",
+    "section": "Sobre a interpretação",
+    "text": "Sobre a interpretação\n\nAssociação não é causa. As correlações entre o Gini e as características dos municípios descrevem lugares, não pessoas, e não indicam relações de causa e efeito.\nFronteiras.\n\nOs COREDEs foram atribuídos aos municípios por posição no mapa.\nA Região Metropolitana de Porto Alegre segue a composição de 2018 disponível no pacote geobr, que pode diferir da legislação atual."
+  }
+]

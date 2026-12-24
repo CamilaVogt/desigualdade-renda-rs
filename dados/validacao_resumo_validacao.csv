@@ -1,0 +1,8 @@
+﻿checagem,resultado,aprovado
+População do RS (soma dos pesos × SIDRA 4709),diferença 0 pessoas,TRUE
+População dos 497 municípios (soma dos pesos × SIDRA 4709),"497 de 497 com diferença < 0,5 pessoa",TRUE
+Gini do Brasil e das 27 UFs igual ao publicado após arredondar para 3 casas (SIDRA 10301),17 de 28,FALSE
+Gini publicado dentro do IC 95% (Brasil e 27 UFs),28 de 28,TRUE
+Gini do RS: script 08 (Fase 4) × script 12,diferença 0.0e+00,TRUE
+Arquivo da SIDRA 10301 × nova consulta à API,0 diferenças em 28 unidades,TRUE
+Gini do trabalho (D14) do RS: publicado (SIDRA 10302) dentro do IC 95%,"nosso 0,4608, IC [0,4584; 0,4631]; publicado 0,460",TRUE

@@ -1,0 +1,10 @@
+﻿parametro,valor
+semente,20220731
+r_bootstrap,500
+min_pessoas,50
+min_domicilios,20
+min_pessoas_indice,100
+semi_ic_suprimir,0.08
+semi_ic_cautela,0.05
+cv_suprimir,30
+cv_cautela,15
