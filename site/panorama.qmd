@@ -1,0 +1,82 @@
+---
+title: "Panorama: como a renda se distribui no RS"
+---
+
+```{r}
+#| label: setup
+source("R/utilidades.R", encoding = "UTF-8")
+dec <- ler("decimos_rs"); ufs <- ler("ufs"); br <- ler("brasil"); r1 <- ler("theil_l_atkinson1_rs")
+g <- est("gini")
+d10 <- dec[decimo == 10, parcela]; d1 <- dec[decimo == 1, parcela]
+pos_rs <- ufs[sigla_uf == "RS", posicao_gini_desc]
+sobrepoe <- ufs[comparacao_rs == "ICs se sobrepõem", sigla_uf]
+```
+
+## Os 10% mais ricos recebem `r num(d10 / d1, 0)` vezes o que recebem os 10% mais pobres
+
+Ordenando a população gaúcha da menor para a maior renda domiciliar per capita e dividindo-a em dez grupos do mesmo tamanho (décimos), o décimo mais rico fica com `r pct(d10)` de toda a renda. O décimo mais pobre fica com `r pct(d1, 1)`.
+
+A pessoa típica vive com `r reais(val("mediana"))` por mês, valor que divide a população ao meio. A média, `r reais(val("media"))`, é bem maior, porque as rendas muito altas a puxam para cima.
+
+```{r}
+#| label: fig-decimos
+#| fig-cap: "Parcela da renda total recebida por cada décimo da população."
+#| fig-alt: !expr alt("fig02_decimos_rs.png")
+knitr::include_graphics("figuras/fig02_decimos_rs.png")
+```
+
+## Todas as medidas apontam a mesma direção
+
+Cada índice olha para a desigualdade de um ângulo diferente.
+
+- O **Gini** é sensível ao meio da distribuição.
+- O **Theil** e o **Atkinson** dão mais peso aos extremos.
+- As **razões** comparam diretamente grupos de ricos e de pobres:
+  - **S80/S20**: a renda dos 20% mais ricos dividida pela dos 20% mais pobres;
+  - **Palma**: a renda dos 10% mais ricos dividida pela dos 40% mais pobres.
+
+```{r}
+#| label: tab-indicadores
+ORD <- c("gini", "theil_t", "atkinson_05", "s80_s20", "palma", "parcela_10_mais_ricos", "parcela_40_mais_pobres", "parcela_1_mais_ricos", "media", "mediana")
+x <- EST[particao == "estado" & indicador %in% ORD][order(match(indicador, ORD)), .(rotulo_indicador, estimativa, ic95_inf, ic95_sup, metodo_ep)]
+x[, fmt := fifelse(grepl("Parcela", rotulo_indicador), "pct", fifelse(grepl("R\\$", rotulo_indicador), "reais", "num"))]
+f <- function(v, t) switch(t, pct = pct(v, 1), reais = reais(v), num = num(v, if (v > 2) 2 else 3))
+x[, `:=`(Estimativa = mapply(f, estimativa, fmt), `IC 95%` = mapply(function(a, b, t) paste0("[", f(a, t), "; ", f(b, t), "]"), ic95_inf, ic95_sup, fmt))]
+reactable(x[, .(Indicador = rotulo_indicador, Estimativa, `IC 95%`, `Cálculo da margem de erro` = metodo_ep)],
+          columns = list(Estimativa = colDef(align = "right"), `IC 95%` = colDef(align = "right")),
+          striped = TRUE, compact = TRUE, defaultPageSize = 20)
+```
+
+<p class="fonte">`r FONTE` IC 95%: intervalo de confiança de 95%, que leva em conta que o Censo mede a renda por amostra.</p>
+
+O Theil-T e o Atkinson com ε = 0,5 aceitam rendas iguais a zero.
+
+Outras duas medidas, o Theil-L e o Atkinson com ε = 1, só podem ser calculadas sem as pessoas de renda zero:
+
+- Theil-L: `r num(r1[indicador == "theil_l", estimativa], 3)`;
+- Atkinson com ε = 1: `r num(r1[indicador == "atkinson_1", estimativa], 3)`.
+
+## Entre os estados, o RS está no grupo menos desigual
+
+Com a mesma definição usada aqui, o RS tem o `r pos_rs`º maior Gini entre as 27 unidades da federação, ou seja, um dos menores.
+
+- O Gini do Brasil é `r num(br$gini, 3)`.
+- Só `r paste(ufs[comparacao_rs == "abaixo do RS", nome_uf], collapse = " e ")` tem Gini estatisticamente menor que o do RS.
+- Com `r paste(sobrepoe, collapse = ", ")`, as margens de erro se sobrepõem, e a diferença pode ser só efeito da amostra.
+
+```{r}
+#| label: fig-ufs
+#| fig-cap: "Gini por unidade da federação, com intervalo de confiança de 95%."
+#| fig-alt: !expr alt("fig10_uf_gini.png")
+knitr::include_graphics("figuras/fig10_uf_gini.png")
+```
+
+```{r}
+#| label: tab-ufs
+u <- ufs[, .(UF = nome_uf, Gini = gini, inf = ic95_inf_gini, sup = ic95_sup_gini, media, comparacao_rs)]
+reactable(u, defaultSorted = list(Gini = "desc"), searchable = TRUE, compact = TRUE, defaultPageSize = 27,
+  columns = list(Gini = col_num("Gini"), inf = col_num("IC 95% inferior"), sup = col_num("IC 95% superior"),
+                 media = col_reais("Renda per capita média"), comparacao_rs = colDef(name = "Comparação com o RS")))
+```
+
+<p class="fonte">`r FONTE` Moradores de domicílios particulares permanentes, exceto pensionistas, empregados domésticos e seus parentes.</p>

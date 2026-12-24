@@ -1,0 +1,6 @@
+# As versões exatas dos pacotes R estão em renv.lock (use renv::restore()).
+# Este arquivo vem da análise nacional anterior (codigo/) e lista só o mínimo para ela.
+data.table>=1.15
+vroom>=1.6
+openxlsx>=4.2
+jsonlite>=1.8

@@ -1,0 +1,53 @@
+---
+title: "Dados para baixar"
+---
+
+```{r}
+#| label: setup
+source("R/utilidades.R", encoding = "UTF-8")
+```
+
+Todas as tabelas abaixo são **agregadas**: não contêm informações de pessoas ou domicílios. Estimativas com amostra pequena foram apagadas e aparecem vazias. Os arquivos são CSV em UTF-8, com ponto como separador decimal.
+
+```{r}
+#| label: tab-arquivos
+arq <- data.table(
+  arquivo = c("estimativas_rs.csv", "decimos_rs.csv", "lorenz_rs.csv", "municipios.csv", "municipios_cor.csv", "municipios_sexo_responsavel.csv",
+              "areas_ponderacao.csv", "decomposicao_theil.csv", "correlacoes_municipais.csv", "sensibilidade_estado.csv",
+              "sensibilidade_municipios.csv", "trabalho.csv", "trabalho_robustez.csv", "ufs.csv", "brasil.csv",
+              "validacao_gini_ibge.csv", "validacao_populacao_municipios.csv"),
+  conteudo = c("Todos os indicadores para o estado, grupos (sexo, sexo do responsável, cor, idade, escolaridade, situação) e regiões, com IC 95%",
+               "Parcela da renda de cada décimo da população (RS)", "Pontos da curva de Lorenz (RS)",
+               "Gini, renda média e outros indicadores dos 497 municípios, com características usadas nas correlações",
+               "Gini e renda média de brancos e de pretos e pardos em cada município (sem populações)",
+               "Gini e renda média por sexo do responsável pelo domicílio em cada município (sem populações)",
+               "Gini e renda média por área de ponderação", "Decomposição do índice de Theil entre e dentro de grupos",
+               "Correlações entre o Gini municipal e características dos municípios", "Indicadores do RS em cada versão de robustez",
+               "Resumo da robustez do Gini municipal", "Indicadores do rendimento do trabalho (ocupados 14+)",
+               "Robustez da medida de trabalho", "Gini e indicadores das 27 UFs", "Indicadores do Brasil",
+               "Comparação com o Gini publicado pelo IBGE (SIDRA 10301)", "Comparação com a população publicada pelo IBGE (SIDRA 4709)"))
+stopifnot(all(file.exists(file.path(DADOS, arq$arquivo))))
+arq[, kb := round(file.size(file.path(DADOS, arquivo)) / 1024)]
+reactable(arq, compact = TRUE, pagination = FALSE,
+  columns = list(arquivo = colDef(name = "Arquivo", cell = function(v) htmltools::tags$a(href = file.path("dados", v), download = NA, v)),
+                 conteudo = colDef(name = "Conteúdo", minWidth = 300), kb = colDef(name = "Tamanho (KB)", align = "right")))
+```
+
+Principais colunas:
+
+- `estimativa`: o valor do indicador.
+- `ep`: o erro-padrão.
+- `ic95_inf` e `ic95_sup`: os limites do intervalo de confiança de 95%.
+- `n_pessoas`: o número de pessoas na amostra.
+- `classificacao` (ou `classe_gini`, `classe_media`): a qualidade da estimativa, que pode ser "normal", "cautela" ou "suprimir".
+
+Parcelas de renda estão em proporção (0,378 = 37,8%) e valores monetários, em reais por mês.
+
+## Licença, autoria e financiamento
+
+- **Licença:** o código e os dados derivados (as tabelas desta página) estão sob a licença MIT. Os microdados originais pertencem ao IBGE e não fazem parte deste site.
+- **Autoria:** Camila de Moura Vogt.
+- **Uso de inteligência artificial:** o código, as análises e os textos foram elaborados com apoio de um assistente de inteligência artificial (Claude, da Anthropic), sob orientação e revisão da autoria. Todos os números vêm de código reprodutível, e as decisões de método foram aprovadas uma a uma e estão registradas no repositório.
+- **Financiamento:** Fundação de Amparo à Pesquisa do Estado do Rio Grande do Sul (FAPERGS), Edital FAPERGS 10/2024 – ARD/ARC.
+
+<p class="fonte">`r FONTE`</p>

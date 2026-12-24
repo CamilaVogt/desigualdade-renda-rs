@@ -1,0 +1,96 @@
+---
+title: "Desigualdade de renda no Rio Grande do Sul"
+subtitle: "O que o Censo Demográfico 2022 mostra sobre quem ganha quanto, e onde"
+---
+
+```{r}
+#| label: setup
+source("R/utilidades.R", encoding = "UTF-8")
+g <- est("gini"); br <- ler("brasil"); ufs <- ler("ufs")
+sens <- ler("sensibilidade_estado"); dec <- ler("decomposicao_theil"); mun <- ler("municipios")
+senm <- ler("sensibilidade_municipios"); ap <- ler("areas_ponderacao"); mc <- ler("municipios_cor")
+tr <- ler("trabalho")
+menores <- ufs[comparacao_rs == "abaixo do RS", nome_uf]
+parc <- function(p) dec[particao == p, parcela_entre_t]
+r_cor <- val("media", "cor_raca_2", "Branca") / val("media", "cor_raca_2", "Preta ou parda")
+r_sexo <- val("media", "sexo", "Homens") / val("media", "sexo", "Mulheres")
+r_sresp <- val("media", "sexo_responsavel", "Responsável homem") / val("media", "sexo_responsavel", "Responsável mulher")
+tr_val <- function(cat) tr[particao == "sexo" & categoria == cat & indicador == "media", estimativa]
+r_sexo_trab <- tr_val("Mulheres") / tr_val("Homens")
+abaixo <- mun[comparacao_rs == "abaixo do RS", .N]; acima <- mun[comparacao_rs == "acima do RS", .N]
+```
+
+::: {.destaque}
+::: {.cartao}
+[`r num(g$estimativa, 3)`]{.valor}<br>[Índice de Gini do RS em 2022 (Brasil: `r num(br$gini, 3)`)]{.rotulo}
+:::
+::: {.cartao}
+[`r pct(val("parcela_10_mais_ricos"))`]{.valor}<br>[da renda fica com os 10% mais ricos]{.rotulo}
+:::
+::: {.cartao}
+[`r pct(val("parcela_40_mais_pobres"))`]{.valor}<br>[da renda fica com os 40% mais pobres]{.rotulo}
+:::
+::: {.cartao}
+[`r reais(val("mediana"))`]{.valor}<br>[renda mensal por pessoa que divide a população ao meio (a média é `r reais(val("media"))`)]{.rotulo}
+:::
+:::
+
+::: {.callout-note}
+## O que é o índice de Gini?
+
+O Gini resume, em um único número entre 0 e 1, o quanto a renda está concentrada.
+
+- **0** significaria que todos têm exatamente a mesma renda.
+- **1** significaria que uma única pessoa fica com toda a renda.
+
+Quanto maior o número, mais desigual é a distribuição.
+
+Aqui, a renda de cada pessoa é a **renda domiciliar per capita**: a soma do que todos os moradores do domicílio recebem, dividida pelo número de moradores. Assim, uma criança sem renda própria "recebe" a sua parte da renda da casa.
+:::
+
+## O RS é um dos estados menos desiguais do país, mas a renda continua muito concentrada
+
+O Gini do Rio Grande do Sul é **`r num(g$estimativa, 3)`**. Com 95% de confiança, ele está entre `r num(g$ic95_inf, 3)` e `r num(g$ic95_sup, 3)`. Isso é menos que no Brasil como um todo (`r num(br$gini, 3)`). Entre as 27 unidades da federação, só `r paste(menores, collapse = " e ")` tem desigualdade estatisticamente menor.
+
+Mesmo assim, os 10% mais ricos ficam com `r pct(val("parcela_10_mais_ricos"))` de toda a renda, `r num(val("parcela_10_mais_ricos") / val("parcela_40_mais_pobres"), 1)` vezes o que recebem juntos os 40% mais pobres (`r pct(val("parcela_40_mais_pobres"))`).
+
+```{r}
+#| label: fig-lorenz
+#| fig-cap: "Curva de Lorenz: quanto mais a curva se afasta da diagonal, maior a desigualdade."
+#| fig-alt: !expr alt("fig01_lorenz_rs.png")
+knitr::include_graphics("figuras/fig01_lorenz_rs.png")
+```
+
+## Cinco resultados sólidos
+
+Estes resultados se mantêm quando mudamos as escolhas de método (veja [Robustez e validação](robustez.qmd)).
+
+1. **O nível de desigualdade do RS é estável.** Testamos `r nrow(sens)` versões da análise, com e sem rendas zero, sem os mais ricos e com outras definições de morador. O Gini variou só `r num(diff(range(sens$gini)), 3)` entre elas.
+2. **O RS está entre os estados menos desiguais.** O Gini é `r num(br$gini - g$estimativa, 3)` menor que o do Brasil, e só `r paste(menores, collapse = " e ")` fica claramente abaixo.
+3. **A escolaridade é o que mais separa as rendas.** As diferenças entre níveis de escolaridade respondem por `r pct(parc("escolaridade"), 0)` da desigualdade. As diferenças entre os `r nrow(mun)` municípios respondem por `r pct(parc("municipio"), 0)`, e as entre grupos de cor ou raça, por `r pct(parc("cor_raca"), 0)`. ([Grupos](grupos.qmd))
+4. **Há uma distância racial clara.** A renda média de pessoas brancas é `r vezes(r_cor, 2)` a de pessoas pretas e pardas.
+5. **A maioria dos municípios é menos desigual que o estado.** `r abaixo` dos `r nrow(mun)` municípios têm Gini estatisticamente abaixo do estadual, e só `r acima` ficam acima. A maior parte da desigualdade gaúcha está **dentro** dos municípios, e não entre eles. Porto Alegre tem o maior Gini do estado: `r num(mun[nome_municipio == "Porto Alegre", gini], 3)`. ([Território](territorio.qmd))
+
+::: {.callout-tip}
+## Homens e mulheres: a medida importa
+
+Na renda **domiciliar per capita**, homens e mulheres quase não diferem: a média dos homens é `r vezes(r_sexo, 2)` a das mulheres, porque quem mora junto tem a mesma renda per capita.
+
+Mas quem mora em domicílio cuja **responsável é mulher** tem renda média `r pct(1 - 1 / r_sresp, 0)` menor que quem mora em domicílio com responsável homem.
+
+No **rendimento do trabalho**, porém, as mulheres ocupadas recebem em média `r pct(r_sexo_trab, 0)` do que recebem os homens.
+:::
+
+## Três resultados que pedem cautela
+
+1. **O ranking dos municípios mais desiguais não é estável.**
+   - Fora Porto Alegre, os municípios do topo são pequenos e têm margens de erro largas.
+   - Sem os 0,1% de maiores rendas, só `r senm[versao == "R4a", top10_mantidos]` dos 10 primeiros continuam na lista.
+   - Sem as rendas zero, o Gini de um município chega a mudar `r num(senm[versao == "R1", dif_abs_maxima], 2)`.
+   - Por isso, mostramos faixas e intervalos, e não um ranking.
+2. **Recortes muito pequenos são incertos.**
+   - Nas `r inteiro(nrow(ap))` áreas de ponderação (subdivisões dos municípios), `r ap[classe_gini == "cautela", .N]` estimativas pedem cautela e `r ap[classe_gini == "suprimir", .N]` foram suprimidas.
+   - Na população preta ou parda de cada município, `r mc[grupo == "Preta ou parda" & classe_gini == "suprimir", .N]` estimativas foram suprimidas.
+3. **Medidas baseadas nos extremos são sensíveis.** A razão entre a renda dos 20% mais ricos e a dos 20% mais pobres (S80/S20) cai de `r num(sens[versao == "principal", s80_s20], 1)` para `r num(sens[versao == "R1", s80_s20], 1)` quando se excluem as pessoas sem renda.
+
+<p class="fonte">`r FONTE` Universo: moradores de domicílios particulares permanentes, exceto pensionistas, empregados domésticos e seus parentes (o mesmo critério do IBGE).</p>

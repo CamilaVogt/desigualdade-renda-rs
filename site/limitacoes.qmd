@@ -1,0 +1,61 @@
+---
+title: "Limitações"
+---
+
+```{r}
+#| label: setup
+source("R/utilidades.R", encoding = "UTF-8")
+cnt <- ler("contagens"); sens <- ler("sensibilidade_estado"); vg <- ler("validacao_gini_ibge")
+mun <- ler("municipios"); ap <- ler("areas_ponderacao"); mc <- ler("municipios_cor")
+cn <- function(rot, col = "populacao") { k <- grep(rot, cnt$item, fixed = TRUE); stopifnot(length(k) == 1L); cnt[[col]][k] }
+p_imp <- cn("renda imputada") / cn("Universo principal")
+p_zero <- 1 - sens[versao == "R1", populacao] / sens[versao == "principal", populacao]
+```
+
+Os resultados deste site são sólidos no nível do estado e das grandes regiões. Ficam mais frágeis à medida que o recorte diminui. Estas são as principais limitações.
+
+## Sobre os dados
+
+1. **Rendimento declarado.**
+   - O Censo registra o rendimento que as pessoas informam.
+   - Pesquisas domiciliares tendem a captar mal as rendas muito altas e as rendas não monetárias, como a produção para o próprio consumo.
+   - Por isso, a desigualdade real pode ser diferente da medida aqui; em particular, a concentração no topo provavelmente está subestimada.
+2. **Renda estimada pelo IBGE.**
+   - Em parte dos domicílios, o IBGE completou a renda que faltava usando informações de domicílios parecidos (imputação).
+   - Isso afeta `r pct(p_imp)` da população analisada.
+   - Excluir esses domicílios muda pouco o Gini do estado, mas muda mais o de alguns municípios ([Robustez](robustez.qmd)).
+3. **Pessoas sem renda.**
+   - `r pct(p_zero)` da população vive em domicílios sem nenhuma renda declarada.
+   - Elas entram com renda zero, o que aumenta os índices, em especial a razão S80/S20.
+   - Não sabemos quantos desses zeros são reais e quantos são falta de resposta.
+4. **Renda per capita simples.**
+   - Dividimos a renda pelo número de moradores, sem considerar que crianças consomem menos ou que há economias de escala em domicílios maiores.
+   - Outras escalas dariam números um pouco diferentes.
+5. **Valores nominais.** Não corrigimos as diferenças de custo de vida entre municípios. O mesmo valor em reais pode comprar mais em um lugar que em outro.
+6. **Um único momento.** O site retrata 2022 e não compara com censos anteriores.
+
+## Sobre a precisão
+
+7. **Margens de erro aproximadas.**
+   - Os microdados não trazem o setor censitário nem réplicas de pesos, então o desenho da amostra foi aproximado.
+   - As margens apresentadas tendem a ser um pouco maiores que as verdadeiras.
+8. **Recortes pequenos.** Para proteger o sigilo e evitar números enganosos:
+   - `r ap[classe_gini == "suprimir", .N]` das `r inteiro(nrow(ap))` áreas de ponderação e `r mc[classe_gini == "suprimir", .N]` estimativas de cor ou raça por município foram suprimidas;
+   - muitas outras estão marcadas como "use com cautela";
+   - `r mun[classe_gini == "cautela", .N]` municípios têm o Gini marcado como "use com cautela".
+9. **Rankings.** A ordem exata dos municípios mais (ou menos) desiguais muda com pequenas escolhas de método. Prefira as faixas e as comparações com o estado.
+
+## Sobre a comparação com o IBGE
+
+10. **Gini publicado.**
+    - Em `r vg[igual_arredondado == FALSE, .N]` das `r nrow(vg)` unidades (Brasil e UFs), o nosso Gini, arredondado, difere do publicado pelo IBGE em até `r num(max(abs(vg$dif)), 4)`.
+    - As diferenças estão sempre dentro da margem de erro, mas a causa não foi identificada.
+    - O RS confere.
+11. **Municípios sem referência externa.** O IBGE não publica o Gini municipal do Censo 2022, então os resultados por município não puderam ser conferidos.
+
+## Sobre a interpretação
+
+12. **Associação não é causa.** As correlações entre o Gini e as características dos municípios descrevem lugares, não pessoas, e não indicam relações de causa e efeito.
+13. **Fronteiras.**
+    - Os COREDEs foram atribuídos aos municípios por posição no mapa.
+    - A Região Metropolitana de Porto Alegre segue a composição de 2018 disponível no pacote `geobr`, que pode diferir da legislação atual.

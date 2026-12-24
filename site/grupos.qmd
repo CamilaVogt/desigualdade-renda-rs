@@ -1,0 +1,143 @@
+---
+title: "Grupos: entre quem a renda é desigual"
+---
+
+```{r}
+#| label: setup
+source("R/utilidades.R", encoding = "UTF-8")
+dec <- ler("decomposicao_theil"); tr <- ler("trabalho"); trr <- ler("trabalho_robustez")
+m <- function(p, c) val("media", p, c)
+SEM <- "Sem instrução ou fundamental incompleto"; SUP <- "Superior completo"
+parc <- function(p) dec[particao == p, parcela_entre_t]
+parc_l <- function(p) dec[particao == p, parcela_entre_l_r1]
+tm <- function(p, c, ind = "media") tr[particao == p & categoria == c & indicador == ind, estimativa]
+g_tr <- tr[particao == "estado" & indicador == "gini"]
+RH <- "Responsável homem"; RM <- "Responsável mulher"
+pop_sr <- function(c) est("media", "sexo_responsavel", c)$populacao
+p_rm <- pop_sr(RM) / (pop_sr(RM) + pop_sr(RH))
+```
+
+A renda considerada aqui é a do **domicílio onde a pessoa mora**, dividida pelo número de moradores. Comparar grupos, então, é comparar as condições de vida dos domicílios de cada grupo, e não o salário de cada pessoa. O rendimento do trabalho, medido por pessoa, aparece no fim desta página.
+
+## A escolaridade é a linha que mais divide as rendas: `r pct(parc("escolaridade"), 0)` da desigualdade
+
+Entre os adultos de 25 anos ou mais, quem tem curso superior completo vive em domicílios com renda média de `r reais(m("escolaridade", SUP))` por pessoa. Isso é `r vezes(m("escolaridade", SUP) / m("escolaridade", SEM), 1)` a de quem não completou o ensino fundamental (`r reais(m("escolaridade", SEM))`).
+
+Para medir quanto da desigualdade total vem das diferenças **entre** grupos, decompomos o índice de Theil.
+
+- **Escolaridade:** se cada nível de escolaridade tivesse a mesma renda média, a desigualdade cairia `r pct(parc("escolaridade"), 1)`. O Theil-L, calculado sem as rendas zero, dá resultado parecido: `r pct(parc_l("escolaridade"), 1)`.
+- **Outras divisões, bem menores:**
+  - idade: `r pct(parc("faixa_etaria"), 1)`;
+  - cor ou raça: `r pct(parc("cor_raca"), 1)`;
+  - situação urbana ou rural: `r pct(parc("situacao"), 1)`;
+  - sexo do responsável pelo domicílio: `r pct(parc("sexo_responsavel"), 1)`;
+  - sexo da própria pessoa: `r pct(parc("sexo"), 2)`.
+
+```{r}
+#| label: fig-theil
+#| fig-cap: "Parcela da desigualdade (Theil-T) explicada pelas diferenças entre grupos."
+#| fig-alt: !expr alt("fig09_decomposicao_theil.png")
+knitr::include_graphics("figuras/fig09_decomposicao_theil.png")
+```
+
+## Pessoas brancas têm renda domiciliar `r vezes(m("cor_raca_2", "Branca") / m("cor_raca_2", "Preta ou parda"), 2)` a de pessoas pretas e pardas
+
+A renda média por pessoa é de `r reais(m("cor_raca_2", "Branca"))` entre pessoas brancas e de `r reais(m("cor_raca_2", "Preta ou parda"))` entre pretas e pardas.
+
+A população indígena tem a menor renda média, `r reais(m("cor_raca", "Indígena"))`. Ela também tem desigualdade interna maior que a média: Gini de `r num(val("gini", "cor_raca", "Indígena"), 3)`.
+
+A desigualdade **dentro** do grupo de pretos e pardos (`r num(val("gini", "cor_raca_2", "Preta ou parda"), 3)`) é menor que entre os brancos (`r num(val("gini", "cor_raca_2", "Branca"), 3)`).
+
+```{r}
+#| label: fig-medias
+#| fig-cap: "Renda domiciliar per capita média por grupo, com intervalo de confiança de 95%."
+#| fig-alt: !expr alt("fig04_recortes_media.png")
+knitr::include_graphics("figuras/fig04_recortes_media.png")
+```
+
+```{r}
+#| label: fig-gini-grupos
+#| fig-cap: "Gini dentro de cada grupo; a linha tracejada é o Gini do RS."
+#| fig-alt: !expr alt("fig03_recortes_gini.png")
+knitr::include_graphics("figuras/fig03_recortes_gini.png")
+```
+
+## Idade e local de moradia
+
+- **Idade:** crianças e adolescentes de 0 a 14 anos vivem nos domicílios de menor renda por pessoa (`r reais(m("faixa_etaria", "0 a 14 anos"))`). O grupo de 60 anos ou mais tem a maior (`r reais(m("faixa_etaria", "60 anos ou mais"))`).
+- **Local de moradia:** no meio rural, a renda média é `r reais(m("situacao", "Rural"))`, contra `r reais(m("situacao", "Urbana"))` no urbano. A diferença entre os dois responde por só `r pct(parc("situacao"), 1)` da desigualdade.
+
+```{r}
+#| label: tab-grupos
+x <- EST[particao %in% c("sexo", "sexo_responsavel", "cor_raca", "faixa_etaria", "escolaridade", "situacao") & indicador %in% c("gini", "media", "parcela_10_mais_ricos")]
+x <- dcast(x, particao + rotulo_particao + categoria + n_pessoas ~ indicador, value.var = c("estimativa", "ic95_inf", "ic95_sup", "classificacao"))
+ordem <- unique(EST[, .(particao, categoria)])[, o := .I]
+x <- merge(x, ordem, by = c("particao", "categoria"))[order(o)]
+reactable(x[, .(Recorte = rotulo_particao, Grupo = categoria, n = n_pessoas, gini = estimativa_gini, inf = ic95_inf_gini,
+                sup = ic95_sup_gini, media = estimativa_media, p10 = estimativa_parcela_10_mais_ricos, q = rotulo_classe(classificacao_gini))],
+  groupBy = "Recorte", defaultExpanded = TRUE, compact = TRUE, pagination = FALSE,
+  columns = list(n = col_int("Pessoas na amostra", aggregate = "sum"), gini = col_num("Gini"), inf = col_num("IC inferior"),
+                 sup = col_num("IC superior"), media = col_reais("Renda média"), p10 = col_pct("Parcela dos 10% mais ricos"),
+                 q = col_classe()))
+```
+
+<p class="fonte">`r FONTE` Escolaridade: só pessoas de 25 anos ou mais, pela própria escolaridade.</p>
+
+## Quem vive em domicílio com responsável mulher tem renda `r pct(1 - m("sexo_responsavel", RM) / m("sexo_responsavel", RH), 0)` menor
+
+Há duas formas de comparar homens e mulheres com a renda domiciliar per capita, e elas contam histórias diferentes.
+
+**Pelo sexo da própria pessoa,** homens e mulheres praticamente não diferem:
+
+- a média é de `r reais(m("sexo", "Homens"))` para os homens e `r reais(m("sexo", "Mulheres"))` para as mulheres;
+- a diferença entre os sexos explica só `r pct(parc("sexo"), 2)` da desigualdade.
+
+Como a renda é a do domicílio, todos os moradores de uma casa têm a mesma renda per capita. Por isso, a comparação pelo sexo de cada pessoa quase não capta diferenças.
+
+**Pelo sexo da pessoa responsável pelo domicílio,** a diferença aparece. O responsável é o morador indicado como tal no Censo.
+
+- **Quem mora em domicílio com responsável mulher:** `r pct(p_rm, 0)` da população.
+- **Renda média por pessoa:**
+  - com responsável mulher: `r reais(m("sexo_responsavel", RM))`;
+  - com responsável homem: `r reais(m("sexo_responsavel", RH))`, ou seja, `r vezes(m("sexo_responsavel", RH) / m("sexo_responsavel", RM), 2)` a renda dos domicílios com responsável mulher.
+- **Desigualdade dentro de cada grupo:** praticamente a mesma. O Gini é `r num(val("gini", "sexo_responsavel", RM), 3)` com responsável mulher e `r num(val("gini", "sexo_responsavel", RH), 3)` com responsável homem.
+- **Peso na desigualdade total:** a diferença entre os dois tipos de domicílio explica `r pct(parc("sexo_responsavel"), 1)` da desigualdade.
+
+Essa comparação descreve **tipos de domicílio**, e não quanto cada mulher ganha. Para isso, veja o rendimento do trabalho a seguir.
+
+A comparação por município está na página [Território](territorio.qmd).
+
+O **rendimento de todos os trabalhos** mostra outro quadro.
+
+- **Quem entra:** ocupados de 14 anos ou mais que tiveram rendimento.
+- **Desigualdade:** o Gini do rendimento do trabalho é `r num(g_tr$estimativa, 3)` `r ic(g_tr$ic95_inf, g_tr$ic95_sup)`.
+- **Mulheres:** recebem em média `r reais(tm("sexo", "Mulheres"))`, ou `r pct(tm("sexo", "Mulheres") / tm("sexo", "Homens"), 0)` do que recebem os homens (`r reais(tm("sexo", "Homens"))`).
+- **Pretos e pardos:** recebem `r pct(tm("cor_raca_2", "Preta ou parda") / tm("cor_raca_2", "Branca"), 0)` do que recebem os brancos.
+
+```{r}
+#| label: fig-trabalho
+#| fig-cap: "Rendimento médio de todos os trabalhos (ocupados com 14 anos ou mais), por grupo."
+#| fig-alt: !expr alt("fig13_trabalho_media.png")
+knitr::include_graphics("figuras/fig13_trabalho_media.png")
+```
+
+```{r}
+#| label: tab-trabalho
+y <- tr[indicador %in% c("gini", "media") & particao != "regiao_intermediaria"]
+y <- dcast(y, particao + categoria + n_pessoas ~ indicador, value.var = c("estimativa", "ic95_inf", "ic95_sup", "classificacao"))
+y <- merge(y, unique(tr[, .(particao, categoria)])[, o := .I], by = c("particao", "categoria"))[order(o)]
+y[, Recorte := c(estado = "Rio Grande do Sul", sexo = "Sexo", cor_raca = "Cor ou raça", cor_raca_2 = "Cor ou raça (2 grupos)",
+                 faixa_etaria = "Idade", escolaridade = "Escolaridade", situacao = "Situação do domicílio")[particao]]
+reactable(y[, .(Recorte, Grupo = categoria, n = n_pessoas, gini = estimativa_gini, inf = ic95_inf_gini, sup = ic95_sup_gini,
+                media = estimativa_media, q = rotulo_classe(classificacao_gini))],
+  groupBy = "Recorte", defaultExpanded = TRUE, compact = TRUE, pagination = FALSE,
+  columns = list(n = col_int("Ocupados na amostra", aggregate = "sum"), gini = col_num("Gini"), inf = col_num("IC inferior"),
+                 sup = col_num("IC superior"), media = col_reais("Rendimento médio"), q = col_classe()))
+```
+
+O resultado muda pouco com outras definições:
+
+- só de 16 a 64 anos: Gini `r num(trr[grepl("16 a 64", versao), gini], 3)`;
+- incluindo os trabalhadores não remunerados com renda zero: `r num(trr[grepl("não remunerados", versao), gini], 3)`.
+
+<p class="fonte">`r FONTE` Rendimento bruto mensal habitual de todos os trabalhos.</p>

@@ -1,0 +1,17 @@
+Package: desigualdadeRS
+Type: Package
+Title: Medidas de Desigualdade de Renda para o Censo 2022 (RS)
+Version: 0.1.0
+Description: Funções ponderadas de desigualdade (Gini, Lorenz, parcelas por quantil, S80/S20,
+    Palma, Theil-T, Theil-L, Atkinson e decomposição do Theil) e utilitários de desenho amostral
+    (desenho D3 e bootstrap de Rao-Wu) usados na análise da desigualdade de renda no Rio Grande do
+    Sul com a amostra do Censo Demográfico 2022. Pacote local do projeto; não publicado no CRAN.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Language: pt-BR
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends: R (>= 4.4)
+Imports: stats
+Suggests: testthat (>= 3.0.0), survey, convey
+Config/testthat/edition: 3

@@ -1,0 +1,12 @@
+/* Ajustes leves sobre o tema cosmo */
+.destaque {
+  display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0;
+}
+.destaque .cartao {
+  flex: 1 1 12rem; border-left: 4px solid #0072B2; background: #f5f8fb;
+  padding: 0.8rem 1rem; border-radius: 4px;
+}
+.destaque .valor { font-size: 1.8rem; font-weight: 700; color: #0072B2; line-height: 1.2; }
+.destaque .rotulo { font-size: 0.9rem; color: #333; }
+.fonte { font-size: 0.85rem; color: #555; }
+.leaflet-container { background: #ffffff; }

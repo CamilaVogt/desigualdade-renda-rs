@@ -1,0 +1,2 @@
+﻿cod,medida,gini,ep_gini,ic95_inf_gini,ic95_sup_gini,gini_ibge,gini_arred,dif,igual_arredondado,ibge_no_ic95
+43,"rendimento de todos os trabalhos, ocupados 14+ (D14)",0.460756986591038,0.00119733764265709,0.45841020481143,0.463103768370646,0.46,0.461,0.000756986591037956,FALSE,TRUE

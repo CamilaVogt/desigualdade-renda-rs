@@ -1,0 +1,208 @@
+---
+title: "Território: onde a desigualdade é maior"
+---
+
+```{r}
+#| label: setup
+source("R/utilidades.R", encoding = "UTF-8")
+suppressPackageStartupMessages({ library(sf); library(leaflet) })
+mun <- ler("municipios"); cor <- ler("correlacoes_municipais"); ap <- ler("areas_ponderacao")
+mc <- ler("municipios_cor"); msr <- ler("municipios_sexo_responsavel"); dec <- ler("decomposicao_theil")
+g_rs <- val("gini")
+reg <- function(p) EST[particao == p & indicador == "gini"][order(-estimativa)]
+rgint <- reg("regiao_intermediaria"); cored <- reg("corede"); rmp <- reg("rm_poa")
+poa <- mun[nome_municipio == "Porto Alegre"]
+abaixo <- mun[comparacao_rs == "abaixo do RS", .N]; acima <- mun[comparacao_rs == "acima do RS", .N]
+nd <- mun[comparacao_rs == "não difere do RS", .N]
+menores <- mun[order(gini)][1:10]
+top_cor <- menores[, .N, by = nome_corede][order(-N)]
+```
+
+## `r abaixo` dos `r nrow(mun)` municípios são menos desiguais que o estado como um todo
+
+Pode parecer contraditório, mas é comum: dentro de cada município as rendas tendem a ser mais parecidas do que no estado inteiro, que soma lugares ricos e pobres.
+
+- **Abaixo do estado:** `r abaixo` municípios têm Gini estatisticamente menor que o estadual (`r num(g_rs, 3)`).
+- **Acima do estado:** `r acima` municípios, entre eles Porto Alegre (`r num(poa$gini, 3)`, o maior).
+- **Sem diferença clara:** `r nd` municípios, cuja margem de erro inclui o valor estadual.
+
+Os dez municípios com menor Gini, de `r num(min(menores$gini), 3)` a `r num(max(menores$gini), 3)`, estão em poucos COREDEs: `r top_cor[, paste(sprintf("%s (%d)", nome_corede, N), collapse = ", ")]`.
+
+```{r}
+#| label: mapa-municipios
+#| fig-cap: "Mapa interativo: passe o mouse ou toque no município para ver os valores. Use o seletor para trocar a camada."
+geo <- st_read(file.path(DADOS, "municipios_rs.geojson"), quiet = TRUE)
+geo <- merge(geo, mun, by.x = "code_muni", by.y = "codigo")
+coredes <- st_read(file.path(DADOS, "coredes_rs.geojson"), quiet = TRUE)
+rm_geo <- st_read(file.path(DADOS, "rm_porto_alegre.geojson"), quiet = TRUE)
+pal <- colorNumeric("magma", domain = geo$gini, reverse = TRUE, na.color = "#dddddd")
+cores_cmp <- c("abaixo do RS" = OKABE[["azul_claro"]], "não difere do RS" = "#cfcfcf", "acima do RS" = OKABE[["vermelho"]])
+pal2 <- colorFactor(unname(cores_cmp), levels = names(cores_cmp))
+rot <- sprintf("<b>%s</b> (COREDE %s)<br>Gini: %s %s<br>IC 95%%: %s<br>Renda per capita média: %s<br>%s",
+               geo$nome_municipio, geo$nome_corede, num(geo$gini, 3),
+               ifelse(geo$classe_gini == "cautela", "<i>(use com cautela)</i>", ""),
+               ic(geo$ic95_inf_gini, geo$ic95_sup_gini), reais(geo$media),
+               paste("Em relação ao estado:", geo$comparacao_rs))
+rot <- lapply(rot, HTML)
+leaflet(geo, options = leafletOptions(minZoom = 6, attributionControl = TRUE)) |>
+  addPolygons(group = "Gini", fillColor = ~pal(gini), fillOpacity = 0.9, color = "white", weight = 0.3,
+              label = rot, highlightOptions = highlightOptions(weight = 2, color = "#000", bringToFront = TRUE)) |>
+  addPolygons(group = "Comparação com o estado", fillColor = ~pal2(comparacao_rs), fillOpacity = 0.9,
+              color = "white", weight = 0.3, label = rot,
+              highlightOptions = highlightOptions(weight = 2, color = "#000", bringToFront = TRUE)) |>
+  addPolylines(data = coredes, group = "Limites dos COREDEs", color = "#333", weight = 1, opacity = 0.8) |>
+  addPolylines(data = rm_geo, group = "RM de Porto Alegre", color = OKABE[["verde"]], weight = 3, opacity = 1) |>
+  addLegend(pal = pal, values = ~gini, title = "Gini", position = "bottomright", className = "info legend legenda-gini",
+            labFormat = labelFormat(transform = function(x) x, digits = 2)) |>
+  addLegend(colors = unname(cores_cmp), labels = names(cores_cmp), title = "Gini do município",
+            position = "bottomright", className = "info legend legenda-cmp") |>
+  addLayersControl(baseGroups = c("Gini", "Comparação com o estado"),
+                   overlayGroups = c("Limites dos COREDEs", "RM de Porto Alegre"),
+                   options = layersControlOptions(collapsed = FALSE)) |>
+  hideGroup(c("Limites dos COREDEs", "RM de Porto Alegre")) |>
+  addControl(HTML("Malha municipal: IBGE 2022 (pacote geobr). COREDEs: IEDE-RS/SEPLAG. RM: geobr 2018."),
+             position = "bottomleft") |>
+  htmlwidgets::onRender("function(el, x) {
+    var map = this;
+    function mostra(nome) {
+      el.querySelectorAll('.legenda-gini').forEach(function(l) { l.style.display = nome === 'Gini' ? '' : 'none'; });
+      el.querySelectorAll('.legenda-cmp').forEach(function(l) { l.style.display = nome === 'Gini' ? 'none' : ''; });
+    }
+    mostra('Gini');
+    map.on('baselayerchange', function(e) { mostra(e.name); });
+  }")
+```
+
+<p class="fonte">`r FONTE` "Comparação com o estado" usa o intervalo de confiança de 95% do município. Municípios marcados "use com cautela" têm margem de erro entre 0,05 e 0,08.</p>
+
+## A Região Metropolitana de Porto Alegre é mais desigual que o interior
+
+```{r}
+#| label: setup-rm
+d_rm <- rmp[categoria == "RM de Porto Alegre"]; d_dem <- rmp[categoria == "Demais municípios"]
+```
+
+O Gini da RM de Porto Alegre é `r num(d_rm$estimativa, 3)` `r ic(d_rm$ic95_inf, d_rm$ic95_sup)`, contra `r num(d_dem$estimativa, 3)` no restante do estado.
+
+Entre as `r nrow(rgint)` regiões geográficas intermediárias do IBGE, o Gini vai de `r num(min(rgint$estimativa), 3)` (`r rgint[which.min(estimativa), categoria]`) a `r num(max(rgint$estimativa), 3)` (`r rgint[which.max(estimativa), categoria]`).
+
+Entre os `r nrow(cored)` COREDEs, o Gini vai de `r num(min(cored$estimativa), 3)` (`r cored[which.min(estimativa), categoria]`) a `r num(max(cored$estimativa), 3)` (`r cored[which.max(estimativa), categoria]`).
+
+```{r}
+#| label: fig-coredes
+#| fig-cap: "Gini por COREDE, com intervalo de confiança de 95%."
+#| fig-alt: !expr alt("fig07_coredes_gini.png")
+knitr::include_graphics("figuras/fig07_coredes_gini.png")
+```
+
+```{r}
+#| label: tab-regioes
+r <- EST[particao %in% c("rm_poa", "regiao_intermediaria", "regiao_imediata", "corede") & indicador %in% c("gini", "media", "palma")]
+r <- dcast(r, rotulo_particao + categoria ~ indicador, value.var = c("estimativa", "ic95_inf", "ic95_sup", "classificacao"))
+reactable(r[, .(Recorte = rotulo_particao, Região = categoria, gini = estimativa_gini, inf = ic95_inf_gini, sup = ic95_sup_gini,
+                media = estimativa_media, palma = estimativa_palma, q = rotulo_classe(classificacao_gini))],
+  groupBy = "Recorte", searchable = TRUE, compact = TRUE, defaultPageSize = 30,
+  columns = list(gini = col_num("Gini"), inf = col_num("IC inferior"), sup = col_num("IC superior"),
+                 media = col_reais("Renda média"), palma = col_num("Palma", 2), q = col_classe()))
+```
+
+<p class="fonte">`r FONTE` Regiões geográficas imediatas e intermediárias: IBGE. COREDEs: ligação espacial com a malha da IEDE-RS/SEPLAG. RM de Porto Alegre: geobr, base de 2018.</p>
+
+## As diferenças entre municípios respondem por `r pct(dec[particao == "municipio", parcela_entre_t], 0)` da desigualdade do estado
+
+Se todos os municípios tivessem a mesma renda média, a desigualdade do RS (medida pelo Theil-T) cairia `r pct(dec[particao == "municipio", parcela_entre_t], 0)`. O restante, `r pct(1 - dec[particao == "municipio", parcela_entre_t], 0)`, vem de diferenças **dentro** de cada município. Nos COREDEs, a parcela entre regiões é `r pct(dec[particao == "corede", parcela_entre_t], 1)`.
+
+## Tabela de todos os municípios
+
+```{r}
+#| label: tab-municipios
+reactable(mun[, .(Município = nome_municipio, COREDE = nome_corede, n = n_pessoas, gini, inf = ic95_inf_gini,
+                  sup = ic95_sup_gini, media, palma, p10 = parcela_10_mais_ricos, cmp = comparacao_rs, q = rotulo_classe(classe_gini))],
+  searchable = TRUE, filterable = FALSE, compact = TRUE, striped = TRUE, defaultSorted = list(gini = "desc"),
+  columns = list(n = col_int("Pessoas na amostra"), gini = col_num("Gini"), inf = col_num("IC inferior"),
+                 sup = col_num("IC superior"), media = col_reais("Renda média"), palma = col_num("Palma", 2),
+                 p10 = col_pct("10% mais ricos"), cmp = colDef(name = "Em relação ao estado"), q = col_classe()))
+```
+
+<p class="fonte">`r FONTE` "—" indica estimativa suprimida por amostra pequena. Não ordene os municípios como um ranking: veja a [robustez](robustez.qmd).</p>
+
+## Onde há mais pessoas sem renda, a desigualdade é maior; a renda média do município não diz muito
+
+```{r}
+#| label: setup-cor
+cc <- function(v) cor[variavel == v]
+```
+
+Comparamos o Gini dos `r cc("pct_renda_zero")$n_municipios` municípios com características da própria população. A correlação de Spearman vai de −1 a 1, e 0 significa ausência de relação.
+
+- **Pessoas em domicílios com renda zero:** `r num(cc("pct_renda_zero")$spearman, 2)`. É a associação mais forte.
+- **Pessoas pretas ou pardas:** `r num(cc("pct_preta_parda")$spearman, 2)`.
+- **Ocupados com rendimento:** `r num(cc("pct_ocupados_com_renda_14mais")$spearman, 2)`, uma relação negativa.
+- **Renda média:** `r num(cc("log_renda_media")$spearman, 2)`. Municípios mais ricos não são, em geral, nem mais nem menos desiguais.
+
+São associações entre lugares, não relações de causa e efeito, e não valem para as pessoas individualmente.
+
+```{r}
+#| label: fig-correlacoes
+#| fig-cap: "Gini municipal e características dos municípios (cada ponto é um município)."
+#| fig-alt: !expr alt("fig12_correlacoes_municipais.png")
+knitr::include_graphics("figuras/fig12_correlacoes_municipais.png")
+```
+
+```{r}
+#| label: tab-correlacoes
+reactable(cor[, .(Característica = descricao, n = n_municipios, pearson, pinf = pearson_ic95_inf, psup = pearson_ic95_sup, spearman)],
+  compact = TRUE, columns = list(n = col_int("Municípios (n)"), pearson = col_num("Pearson", 2),
+    pinf = col_num("IC inferior", 2), psup = col_num("IC superior", 2), spearman = col_num("Spearman", 2)))
+```
+
+<p class="fonte">`r FONTE` Correlações sem ponderação entre municípios; todas as características vêm dos mesmos microdados.</p>
+
+## Dentro dos municípios: cor ou raça, sexo do responsável e áreas de ponderação
+
+Essas estimativas usam amostras menores e, por isso, muitas aparecem como "use com cautela" ou suprimidas.
+
+- **Cor ou raça:** na população preta ou parda, `r mc[grupo == "Preta ou parda" & classe_gini == "suprimir", .N]` municípios têm o Gini suprimido.
+- **Sexo do responsável pelo domicílio:**
+  - nos domicílios com responsável mulher, `r msr[grupo == "Responsável mulher" & classe_gini == "suprimir", .N]` municípios têm o Gini suprimido;
+  - entre os `r uniqueN(msr[!is.na(razao_media_resp_homem_mulher), codigo])` municípios com as duas médias publicáveis, a renda média é maior nos domicílios com responsável homem em `r uniqueN(msr[razao_media_resp_homem_mulher > 1, codigo])`.
+- **Áreas de ponderação:** são as menores áreas geográficas dos microdados, subdivisões dos municípios maiores. Das `r inteiro(nrow(ap))`, `r ap[classe_gini == "suprimir", .N]` foram suprimidas e `r ap[classe_gini == "cautela", .N]` pedem cautela.
+
+::: {.panel-tabset}
+### Cor ou raça por município
+
+```{r}
+#| label: tab-mun-cor
+reactable(mc[, .(Município = nome_municipio, Grupo = grupo, n = n_pessoas, gini, inf = ic95_inf_gini, sup = ic95_sup_gini,
+                 media, q = rotulo_classe(classe_gini), razao = razao_media_branca_preta_parda)],
+  searchable = TRUE, compact = TRUE, groupBy = "Município",
+  columns = list(n = col_int("Pessoas na amostra"), gini = col_num("Gini"), inf = col_num("IC inferior"),
+                 sup = col_num("IC superior"), media = col_reais("Renda média"), q = col_classe(),
+                 razao = col_num("Razão das médias branca / preta ou parda", 2, aggregate = "max")))
+```
+
+### Sexo do responsável por município
+
+```{r}
+#| label: tab-mun-sexo-resp
+reactable(msr[, .(Município = nome_municipio, Grupo = grupo, n = n_pessoas, gini, inf = ic95_inf_gini, sup = ic95_sup_gini,
+                  media, q = rotulo_classe(classe_gini), razao = razao_media_resp_homem_mulher)],
+  searchable = TRUE, compact = TRUE, groupBy = "Município",
+  columns = list(n = col_int("Pessoas na amostra"), gini = col_num("Gini"), inf = col_num("IC inferior"),
+                 sup = col_num("IC superior"), media = col_reais("Renda média"), q = col_classe(),
+                 razao = col_num("Razão das médias responsável homem / mulher", 2, aggregate = "max")))
+```
+
+### Áreas de ponderação
+
+```{r}
+#| label: tab-ap
+reactable(ap[, .(Município = nome_municipio, `Código da área` = as.character(cod_ap), n = n_pessoas, gini,
+                 inf = ic95_inf_gini, sup = ic95_sup_gini, media, q = rotulo_classe(classe_gini))],
+  searchable = TRUE, compact = TRUE,
+  columns = list(n = col_int("Pessoas na amostra"), gini = col_num("Gini"), inf = col_num("IC inferior"),
+                 sup = col_num("IC superior"), media = col_reais("Renda média"), q = col_classe()))
+```
+:::
+
+<p class="fonte">`r FONTE` Para proteger o sigilo, não publicamos a população de cada grupo de cor ou raça, nem de cada sexo do responsável, por município.</p>

@@ -1,0 +1,2 @@
+﻿cod_pais,nome,n_obs,n_domicilios,pop_ponderada,renda_media_pc,renda_mediana_pc,prop_renda_zero,gini,n_obs_renda_pos,gini_sem_zero,motivo_na,motivo_na_sem_zero,amostra_pequena
+76,Brasil,21449434,7611417,202183295.65,1638.01,1000,0.02861,0.54171,20922693,0.52821,,,FALSE

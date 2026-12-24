@@ -1,0 +1,62 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - dados/*.csv
+  render:
+    - index.qmd
+    - panorama.qmd
+    - territorio.qmd
+    - grupos.qmd
+    - robustez.qmd
+    - metodologia.qmd
+    - limitacoes.qmd
+    - dados.qmd
+
+lang: pt-BR
+
+execute:
+  freeze: auto
+  echo: false
+  warning: false
+  message: false
+
+website:
+  title: "Desigualdade de renda no Rio Grande do Sul"
+  description: "Quanto a renda é desigual no RS, onde e entre quem: Censo Demográfico 2022."
+  page-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Início
+      - href: panorama.qmd
+        text: Panorama
+      - href: territorio.qmd
+        text: Território
+      - href: grupos.qmd
+        text: Grupos
+      - href: robustez.qmd
+        text: Robustez e validação
+      - text: Sobre
+        menu:
+          - href: metodologia.qmd
+            text: Metodologia
+          - href: limitacoes.qmd
+            text: Limitações
+          - href: dados.qmd
+            text: Dados para baixar
+  page-footer:
+    left: "Fonte: IBGE, Censo Demográfico 2022, amostra (microdados de acesso controlado). Elaboração própria."
+    center: "Autoria: Camila de Moura Vogt. Elaborado com apoio de inteligência artificial (Claude, Anthropic). Financiamento: FAPERGS, Edital 10/2024 – ARD/ARC."
+    right: "Somente dados agregados. Código e dados derivados sob [licença MIT](https://opensource.org/license/mit)."
+
+format:
+  html:
+    theme: cosmo
+    css: estilo.css
+    toc: true
+    toc-title: "Nesta página"
+    fig-align: center
+    fig-responsive: true
+    number-sections: false
+    lightbox: true

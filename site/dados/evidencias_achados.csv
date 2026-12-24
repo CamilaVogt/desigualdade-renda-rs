@@ -1,0 +1,12 @@
+﻿achado,evidencia
+gini_rs,"Gini 0,484, IC [0,482; 0,487]; amplitude entre as 8 versões = 0,012"
+uf_posicao,"2 UFs com Gini menor que o RS; ICs se sobrepõem com: MT, RO, PR"
+escolaridade_entre,"Escolaridade: 22,2% entre grupos (T), 23,9% (L, R1); próxima maior: Municípios (497)"
+municipios_abaixo,"Municípios abaixo do Gini estadual por versão: R1=452, R2=450, R3=450, R4a=447, R4b=447, R5=450, R6=445, principal=450"
+cor_razao,"Razão das médias branca / preta ou parda = 1,58 (EP bootstrap 0,008)"
+sexo_entre,"Parcela entre sexos = 0,03% do Theil-T; razão das médias H/M = 1,032 (EP 0,003)"
+sexo_responsavel,"Responsável homem / responsável mulher: razão das médias = 1,265 (EP 0,007); parcela entre = 1,46% do Theil-T"
+ranking_municipal,"Top 10 municipal mantido: R4a 6, R4b 8, R6 7 de 10"
+zeros_municipais,"R1 (sem zeros): dif. máx. 0,115 no Gini municipal; 39 municípios com dif. > semi-IC"
+ap_instavel,"APs: 983 normais, 76 cautela, 6 suprimidas de 1065"
+s80_regra,"S80/S20 = 13,63 (principal) e 11,67 (R1, sem zeros); convey dá valor diferente (D22)"

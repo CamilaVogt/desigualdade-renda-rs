@@ -1,0 +1,97 @@
+---
+title: "Metodologia"
+---
+
+```{r}
+#| label: setup
+source("R/utilidades.R", encoding = "UTF-8")
+cnt <- ler("contagens"); fr <- ler("fracao_amostral"); ap <- ler("areas_ponderacao"); mun <- ler("municipios")
+cn <- function(rot, col = "registros") { k <- grep(rot, cnt$item, fixed = TRUE); stopifnot(length(k) == 1L); cnt[[col]][k] }
+```
+
+## Dados
+
+Usamos os **microdados da amostra do Censo Demográfico 2022** do IBGE, na versão de acesso controlado. É a única versão que identifica o município e a área de ponderação de cada domicílio.
+
+- **O que é a amostra:** o questionário com perguntas de rendimento foi aplicado a uma parte dos domicílios.
+- **Como os domicílios foram escolhidos:** por sorteio sistemático dentro de cada setor censitário.
+- **Que parte foi sorteada:** a fração varia com o tamanho do município. No RS:
+  - 5% em `r fr[fracao_nominal == "5%", municipios]` municípios;
+  - 10% em `r fr[fracao_nominal == "10%", municipios]`;
+  - 20% em `r fr[fracao_nominal == "20%", municipios]`;
+  - 33% em `r fr[fracao_nominal == "33%", municipios]`;
+  - 50% em `r fr[fracao_nominal == "50%", municipios]`.
+- **Pesos:** cada pessoa da amostra tem um peso (variável P0111) que indica quantas pessoas da população ela representa. O IBGE calibrou esses pesos para reproduzir a população de cada área de ponderação.
+
+No RS, o arquivo tem `r inteiro(cn("Pessoas no arquivo"))` pessoas na amostra, que representam `r inteiro(cn("Pessoas no arquivo", "populacao"))` habitantes.
+
+## Quem entra na análise
+
+A análise segue o mesmo critério do IBGE para o Gini oficial:
+
+- moradores de **domicílios particulares permanentes**;
+- **excluídos** os pensionistas, os empregados domésticos e os parentes de empregados domésticos, porque não dividem o orçamento da família;
+- excluídas também as pessoas em domicílios coletivos, como asilos e presídios, e em domicílios improvisados.
+
+Ficam `r inteiro(cn("Universo principal"))` pessoas na amostra, que representam `r inteiro(cn("Universo principal", "populacao"))` habitantes.
+
+## A medida de renda
+
+A medida principal é a **renda domiciliar per capita** (variável D0360 dos microdados): o rendimento mensal de todos os moradores do domicílio, dividido pelo número de moradores. Os valores são nominais, em reais, como declarados ao Censo, cuja data de referência é 31 de julho de 2022. O dicionário de variáveis não especifica o mês a que o rendimento se refere.
+
+Pessoas sem nenhuma renda no domicílio entram com renda zero. Não há rendas negativas.
+
+Como medida complementar, usamos o **rendimento bruto mensal habitual de todos os trabalhos** (P1080) dos ocupados com 14 anos ou mais que tinham rendimento de trabalho, o mesmo recorte da tabela 10302 do IBGE.
+
+## Indicadores
+
+| Indicador | O que mede |
+|---|---|
+| Gini | Concentração geral da renda (0 = igualdade, 1 = concentração máxima) |
+| Theil-T | Desigualdade com mais peso no topo; pode ser decomposto entre e dentro de grupos |
+| Atkinson (ε = 0,5) | Parcela da renda que a sociedade "trocaria" por igualdade, com aversão moderada à desigualdade |
+| S80/S20 | Renda dos 20% mais ricos dividida pela dos 20% mais pobres |
+| Palma | Renda dos 10% mais ricos dividida pela dos 40% mais pobres |
+| Parcelas | Fatia da renda total que fica com cada grupo (10% mais ricos, 40% mais pobres, 1% mais rico) |
+
+Todos os indicadores usam os pesos da amostra e foram calculados por funções próprias. Essas funções foram testadas contra resultados conhecidos e contra pacotes estatísticos estabelecidos.
+
+## Margens de erro
+
+Como a renda vem de uma amostra, cada número tem uma margem de erro. Mostramos intervalos de confiança de 95%.
+
+O cálculo leva em conta como a amostra foi feita:
+
+- domicílios sorteados dentro de cada uma das `r inteiro(nrow(ap))` áreas de ponderação;
+- correção pela fração sorteada em cada área.
+
+Para o Gini, usamos o método de linearização. Para os demais indicadores, usamos o bootstrap de Rao-Wu com `r par("r_bootstrap")` réplicas e semente `r format(par("semente"), scientific = FALSE)`.
+
+Os arquivos públicos não trazem a identificação dos setores censitários nem réplicas de pesos, então o desenho é uma aproximação. Ele tende a dar margens um pouco maiores que as verdadeiras, o que é conservador.
+
+## Quando um número não é mostrado
+
+Para proteger o sigilo e evitar números pouco confiáveis:
+
+- **Suprimimos** qualquer estimativa feita com menos de `r par("min_pessoas")` pessoas ou `r par("min_domicilios")` domicílios na amostra.
+- **Índices de 0 a 1, como o Gini:**
+  - são suprimidos com menos de `r par("min_pessoas_indice")` pessoas, ou quando a margem de erro passa de `r num(par("semi_ic_suprimir"), 2)`;
+  - aparecem como "use com cautela" quando a margem fica entre `r num(par("semi_ic_cautela"), 2)` e `r num(par("semi_ic_suprimir"), 2)`.
+- **Médias e razões:**
+  - são suprimidas quando o coeficiente de variação passa de `r par("cv_suprimir")`%;
+  - aparecem como "use com cautela" entre `r par("cv_cautela")`% e `r par("cv_suprimir")`%.
+
+Comparações entre lugares ou grupos levam em conta as margens de erro: dizemos que dois valores diferem só quando os intervalos de confiança não se sobrepõem.
+
+## Territórios
+
+- **Municípios:** os `r nrow(mun)` municípios do RS, com a malha municipal do IBGE de 2022 (pacote `geobr`).
+- **Regiões geográficas imediatas e intermediárias:** divisão regional do IBGE.
+- **COREDEs:** Conselhos Regionais de Desenvolvimento, atribuídos aos municípios por posição no mapa da IEDE-RS/SEPLAG.
+- **Região Metropolitana de Porto Alegre:** composição da base do `geobr` de 2018.
+
+## Reprodutibilidade
+
+Todo o processamento é feito em R por scripts numerados. Este site só lê tabelas agregadas; nenhum dado individual é publicado.
+
+Todos os números do texto são gerados por código a partir dessas tabelas. O registro completo das decisões, com as alternativas consideradas, está no arquivo `docs/decisoes.md` do projeto.

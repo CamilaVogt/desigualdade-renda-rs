@@ -1,0 +1,100 @@
+---
+title: "Robustez e validação: o quanto confiar nos números"
+---
+
+```{r}
+#| label: setup
+source("R/utilidades.R", encoding = "UTF-8")
+sens <- ler("sensibilidade_estado"); senm <- ler("sensibilidade_municipios")
+vg <- ler("validacao_gini_ibge"); vt <- ler("validacao_gini_trabalho_ibge"); vp <- ler("validacao_populacao_rs")
+vpm <- ler("validacao_populacao_municipios")
+s <- function(v, col) sens[versao == v][[col]]
+```
+
+## O Gini do estado muda no máximo `r num(max(abs(sens$dif_gini)), 3)` com outras escolhas de método
+
+Toda análise de renda exige escolhas. Refizemos as contas de `r nrow(sens) - 1` maneiras alternativas:
+
+- **R1:** excluindo as pessoas sem renda.
+- **R2 e R3:** calculando a renda per capita de outras formas.
+- **R4:** retirando ou limitando os 0,1% de maiores rendas.
+- **R5:** incluindo domicílios improvisados.
+- **R6:** excluindo domicílios em que o IBGE estimou (imputou) a renda.
+
+O Gini do RS variou entre `r num(min(sens$gini), 3)` e `r num(max(sens$gini), 3)`.
+
+As maiores mudanças vêm de **excluir quem não tem renda**, que baixa o Gini para `r num(s("R1", "gini"), 3)`, e de **retirar o topo**, que o baixa para `r num(s("R4a", "gini"), 3)`. Mesmo assim, as conclusões gerais não mudam.
+
+```{r}
+#| label: fig-sens
+#| fig-cap: "Gini do RS em cada versão da análise, com intervalo de confiança de 95%."
+#| fig-alt: !expr alt("fig11_sensibilidade.png")
+knitr::include_graphics("figuras/fig11_sensibilidade.png")
+```
+
+```{r}
+#| label: tab-sens
+reactable(sens[, .(Versão = descricao, n = n_pessoas, gini, inf = ic95_inf_gini, sup = ic95_sup_gini, dif = dif_gini,
+                   s80 = s80_s20, palma, p1 = parcela_1_mais_ricos, media)],
+  compact = TRUE, pagination = FALSE,
+  columns = list(Versão = colDef(minWidth = 220), n = col_int("Pessoas na amostra"), gini = col_num("Gini"),
+                 inf = col_num("IC inferior"), sup = col_num("IC superior"), dif = col_num("Diferença no Gini", 4),
+                 s80 = col_num("S80/S20", 2), palma = col_num("Palma", 2), p1 = col_pct("Parcela do 1% mais rico"),
+                 media = col_reais("Renda média")))
+```
+
+<p class="fonte">`r FONTE`</p>
+
+## Medidas que dependem dos extremos são mais frágeis
+
+- **S80/S20:** passa de `r num(s("principal", "s80_s20"), 1)` para `r num(s("R1", "s80_s20"), 1)` quando se excluem as pessoas sem renda, porque todas as rendas zero ficam entre os 20% mais pobres.
+- **Parcela do 1% mais rico:** cai de `r pct(s("principal", "parcela_1_mais_ricos"))` para `r pct(s("R4a", "parcela_1_mais_ricos"))` sem os 0,1% de maiores rendas.
+
+Use essas duas medidas com cuidado.
+
+## Nos municípios, o ranking é instável; a visão geral, não
+
+O Gini de cada município muda pouco na maior parte das versões. A exceção é excluir as pessoas sem renda:
+
+- o Gini muda, em média, `r num(senm[versao == "R1", dif_abs_media], 3)`, e até `r num(senm[versao == "R1", dif_abs_maxima], 3)` em um município;
+- `r senm[versao == "R1", municipios_dif_maior_que_semi_ic]` municípios mudam mais que a própria margem de erro.
+
+A lista dos 10 municípios mais desiguais também muda:
+
+- sem os 0,1% de maiores rendas, só `r senm[versao == "R4a", top10_mantidos]` dos 10 continuam;
+- sem os domicílios com renda imputada, `r senm[versao == "R6", top10_mantidos]` dos 10.
+
+Já a correlação entre as versões continua alta: Spearman mínimo de `r num(min(senm$spearman_vs_principal), 2)`. Assim, a visão geral do mapa se mantém.
+
+```{r}
+#| label: tab-sens-mun
+reactable(senm[versao != "principal", .(Versão = descricao, rho = spearman_vs_principal, med = dif_abs_media, max = dif_abs_maxima,
+                   n = municipios_dif_maior_que_semi_ic, top = top10_mantidos)],
+  compact = TRUE, pagination = FALSE,
+  columns = list(Versão = colDef(minWidth = 220), rho = col_num("Correlação com a versão principal (Spearman)", 3),
+                 med = col_num("Mudança média no Gini", 4), max = col_num("Maior mudança", 3),
+                 n = col_int("Municípios que mudam mais que a margem de erro"), top = col_int("Dos 10 mais desiguais, quantos se mantêm")))
+```
+
+## Os números conferem com os publicados pelo IBGE
+
+- **População.** Somando os pesos da amostra, a população do RS é `r inteiro(vp$pop_ponderada)`, igual à publicada pelo IBGE (tabela SIDRA 4709, `r inteiro(vp$pop_oficial)`). Nos municípios também: `r vpm[aprovado == TRUE, .N]` de `r nrow(vpm)` têm diferença zero.
+- **Gini do Brasil e das UFs.** O IBGE publica o Gini com três casas decimais (tabela SIDRA 10301), no mesmo universo usado aqui.
+  - O valor publicado está dentro do nosso intervalo de confiança em `r vg[ibge_no_ic95 == TRUE, .N]` das `r nrow(vg)` unidades.
+  - Arredondado, o nosso valor é idêntico ao publicado em `r vg[igual_arredondado == TRUE, .N]` delas, incluindo o RS (`r num(vg[cod == "43", gini], 4)` contra `r num(vg[cod == "43", gini_ibge], 3)`).
+  - Nas demais, a diferença chega a `r num(max(abs(vg$dif)), 4)`, para mais ou para menos.
+- **Gini do trabalho (RS).** O IBGE publica `r num(vt$gini_ibge, 3)` (tabela SIDRA 10302). O nosso é `r num(vt$gini, 4)` `r ic(vt$ic95_inf_gini, vt$ic95_sup_gini, 4)`, então o valor publicado cai dentro do intervalo.
+
+```{r}
+#| label: tab-validacao
+reactable(vg[, .(Unidade = nome, ibge = gini_ibge, nosso = gini, inf = ic95_inf_gini, sup = ic95_sup_gini, dif,
+                 ic = fifelse(ibge_no_ic95, "sim", "não"))],
+  compact = TRUE, pagination = FALSE, searchable = TRUE,
+  columns = list(ibge = col_num("Gini publicado (IBGE)"), nosso = col_num("Gini calculado", 4),
+                 inf = col_num("IC inferior", 4), sup = col_num("IC superior", 4), dif = col_num("Diferença", 4),
+                 ic = colDef(name = "Publicado dentro do IC?")))
+```
+
+<p class="fonte">Fontes: IBGE, SIDRA, tabelas 4709, 10301 e 10302 (Censo Demográfico 2022); cálculo próprio com os microdados da amostra.</p>
+
+O IBGE não publica o Gini por município para o Censo 2022. Por isso, os resultados municipais não têm como ser validados externamente.

@@ -1,0 +1,37 @@
+# ------------------------------------------------------------------
+# Dados de nível de pessoa ou domicílio: NUNCA versionar nem publicar
+# ------------------------------------------------------------------
+# Microdados originais do IBGE (acesso controlado e público): data/raw lógico
+*.zip
+data/raw/
+# Parquet de pessoas e domicílios, réplicas bootstrap e top 10 de rendas
+data/processed/
+data/
+*.parquet
+*NAO_PUBLICAR*
+# Documentação do IBGE (obtida no próprio IBGE; ver README)
+Documentacao/
+
+# ------------------------------------------------------------------
+# Agregados de trabalho sem a supressão D16 (o público recebe site/dados/)
+# ------------------------------------------------------------------
+outputs/tabelas/
+gini_municipio.csv
+gini_area_ponderacao.csv
+# lista o maior valor de renda de áreas de ponderação específicas
+docs/metodologia_piloto.md
+
+# ------------------------------------------------------------------
+# Arquivos locais e gerados
+# ------------------------------------------------------------------
+.Renviron
+.Rhistory
+.RData
+.Rproj.user/
+.claude/
+renv/library/
+renv/staging/
+renv/local/
+site/_site/
+site/.quarto/
+*.log
